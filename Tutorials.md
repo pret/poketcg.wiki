@@ -8,6 +8,7 @@ This is how tutorials show changes made to files:
 
 ## Contents
 - [Assembly programming](#assembly-programming)
+- [How to add a new…](#how-to-add-a-new)
 
 ## Assembly programming
 - [Opcode Reference](https://rgbds.gbdev.io/docs/v0.5.2/gbz80.7/)
@@ -15,3 +16,7 @@ This is how tutorials show changes made to files:
 - [Pan Docs](https://gbdev.io/pandocs/single.html)
 - [GB ASM Tutorial](https://eldred.fr/gb-asm-tutorial/)
 - [more gbdev resources](https://gbdev.io/resources.html#asm)
+
+## How to add a new…
+
+- [Card (up to 254)](Add-a-new-card)
