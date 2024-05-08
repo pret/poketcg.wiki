@@ -147,7 +147,7 @@ A couple of things of note here. Firstly, there's a lot of stuff that is not def
 
 For the card picture, you'll need a 64x48 PNG file with only 4 colors. As for this example, we'll use the following picture:
 
-![chikorita](https://github.com/pret/poketcg/assets/40245959/4b7fbf5d-1264-4e9f-8573-fb11a757c343)
+![chikorita](https://github.com/pret/poketcg/assets/40245959/63c16829-4e0a-49f8-967d-6e55d933c1a1)
 
 Save it as chikorita.png inside [src/gfx/cards](../blob/master/src/gfx/cards). Then edit [src/gfx.asm](../blob/master/src/gfx.asm) and insert the picture right after the Recycle card graphics:
 
@@ -294,4 +294,5 @@ Here we can see that the `"Cards"` section was hardcoded to be in `ROM $0c`. By 
 
 And that is it, you just created your first card!
 
-<img width="357" alt="chikorita1" src="https://github.com/pret/poketcg/assets/40245959/1e8a3cf3-4e55-490e-b4bb-2a21162e20d8">
+![chikorita1](https://github.com/pret/poketcg/assets/40245959/9f3d5d6e-1969-41c4-916f-ebb676234bf3)
+
