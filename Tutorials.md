@@ -11,7 +11,7 @@ This is how tutorials show changes made to files:
 - [How to add a new…](#how-to-add-a-new)
 
 ## Assembly programming
-- [Opcode Reference](https://rgbds.gbdev.io/docs/v0.5.2/gbz80.7/)
+- [Opcode Reference](https://rgbds.gbdev.io/docs/v0.7.0/gbz80.7)
 - [Opcode Table](https://gbdev.io/gb-opcodes/optables/)
 - [Pan Docs](https://gbdev.io/pandocs/single.html)
 - [GB ASM Tutorial](https://eldred.fr/gb-asm-tutorial/)
