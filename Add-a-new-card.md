@@ -7,7 +7,7 @@ This tutorial is for how to add a new card, allowing for up to 254 cards in the 
 2. [Define the card data](#2-define-the-card-data)
 3. [Add card graphics](#3-add-card-graphics)
 4. [Add text](#4-add-text)
-5. [Adjust layout.link](#5-adjust-layout-link)
+5. [Adjust layout.link](#5-adjust-layoutlink)
 
 
 ## 1. Define a card constant
