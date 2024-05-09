@@ -21,8 +21,9 @@ This is how tutorials show changes made to files:
 
 - [Card (up to 254)](Add-a-new-card)
 
-Feel free to contribute one of these!
 ## To Do
+
+Feel free to contribute one of these!
 
 - Add new card type (e.g. Darkness or Metal);
 - Add new deck;
