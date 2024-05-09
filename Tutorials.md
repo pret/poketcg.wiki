@@ -20,3 +20,13 @@ This is how tutorials show changes made to files:
 ## How to add a new…
 
 - [Card (up to 254)](Add-a-new-card)
+
+Feel free to contribute one of these!
+## To Do
+
+- Add new card type (e.g. Darkness or Metal);
+- Add new deck;
+- Add new effect commands;
+- Modify overworld map;
+- Add new NPC duelist;
+- Add more coins (like in Pokémon TCG 2);
