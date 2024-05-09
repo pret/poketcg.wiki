@@ -25,9 +25,12 @@ This is how tutorials show changes made to files:
 
 Feel free to contribute one of these!
 
-- Add new card type (e.g. Darkness or Metal);
-- Add new deck;
-- Add new effect commands;
-- Modify overworld map;
-- Add new NPC duelist;
-- Add more coins (like in Pokémon TCG 2);
+- Add new:
+   - card type (e.g. Darkness or Metal);
+   - Auto-Deck Machine deck;
+   - effect commands;
+   - NPC duelist with custom deck;
+   - coins (like in Pokémon TCG 2);
+   - location in OW map;
+- Gameplay tweaks:
+   - Update confusion mechanic;
