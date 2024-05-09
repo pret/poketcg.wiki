@@ -32,5 +32,9 @@ Feel free to contribute one of these!
    - NPC duelist with custom deck;
    - coins (like in Pokémon TCG 2);
    - location in OW map;
+   - status condition (Burn);
 - Gameplay tweaks:
    - Update confusion mechanic;
+   - Only retreat once per turn;
+   - Cannot attack on first turn;
+   - Supporter cards;
