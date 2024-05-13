@@ -26,6 +26,7 @@ This is how tutorials show changes made to files:
 ## Gameplay changes
 
 - [Update confusion mechanic](Update-the-confusion-mechanic)
+- [Don't allow first turn attacks](Don't-allow-first-turn-attacks)
 
 ## To do
 
@@ -41,5 +42,4 @@ Feel free to contribute one of these!
    - status condition (Burn);
 - Gameplay changes:
    - Only retreat once per turn;
-   - Cannot attack on first turn;
    - Supporter cards;
