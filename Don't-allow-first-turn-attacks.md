@@ -1,4 +1,4 @@
-In modern TCG rules, the player that plays first is not allowed to perform their attack. This is an easy modification to the duel engine since there's already a WRAM variable that keep track of the number of turns that have elapsed in a duel, `wDuelTurns`.
+In modern TCG rules, the player that plays first is not allowed to perform their attack. This is an easy modification to the duel engine since there's already a WRAM variable that keeps track of the number of turns that have elapsed in a duel, `wDuelTurns`.
 
 ## Contents
 
@@ -14,7 +14,7 @@ We shall stop player access to the attack menu during the first turn. Edit [src/
  DuelMenu_Attack:
 +       ; can't attack on first turn
 +       ld a, [wDuelTurns]
-+       and a
++       or a
 +       ldtx hl, YouCannotAttackOnFirstTurnText
 +       jr z, .alert_cant_attack_and_cancel_menu
 +
@@ -62,7 +62,7 @@ Next we have to make it so that the AI follows this rule as well. After some ins
  AIProcessAttacks:
 +       ; can't attack on first turn
 +       ld a, [wDuelTurns]
-+       and a
++       or a
 +       ret z
 +
  ; if AI used Pluspower, load its attack index
