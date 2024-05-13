@@ -9,6 +9,8 @@ This is how tutorials show changes made to files:
 ## Contents
 - [Assembly programming](#assembly-programming)
 - [How to add a new…](#how-to-add-a-new)
+- [Gameplay changes](#gameplay-changes)
+- [To do](#to-do)
 
 ## Assembly programming
 - [Opcode Reference](https://rgbds.gbdev.io/docs/v0.7.0/gbz80.7)
@@ -21,7 +23,11 @@ This is how tutorials show changes made to files:
 
 - [Card (up to 254)](Add-a-new-card)
 
-## To Do
+## Gameplay changes
+
+- [Update confusion mechanic](Update-the-confusion-mechanic)
+
+## To do
 
 Feel free to contribute one of these!
 
@@ -33,8 +39,7 @@ Feel free to contribute one of these!
    - coins (like in Pokémon TCG 2);
    - location in OW map;
    - status condition (Burn);
-- Gameplay tweaks:
-   - Update confusion mechanic;
+- Gameplay changes:
    - Only retreat once per turn;
    - Cannot attack on first turn;
    - Supporter cards;
