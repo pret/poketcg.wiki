@@ -43,3 +43,5 @@ Feel free to contribute one of these!
 - Gameplay changes:
    - Only retreat once per turn;
    - Supporter cards;
+- Improvements:
+   - Make AI understand attacks with different colored energy requirements;
