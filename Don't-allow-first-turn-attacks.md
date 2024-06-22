@@ -71,3 +71,5 @@ Next we have to make it so that the AI follows this rule as well. After some ins
 ```
 
 Similar to the code we have added for the player, except we just return if `wDuelTurns` is equal to 0. The important aspect here is that this returns without carry set, which means the caller of the `AIProcessAttacks` routine will know that no attack was performed and will end the turn accordingly.
+
+> A common bug that might occur when relying on a counter is that at some point it might overflow and wrap back down to 0. In this case, `wDuelTurns` is an 8-bit variable keeping track of the duel turn, so it will overflow when it reaches 256. Given that each player has 60 card decks (but effectively start with a deck of 47-52 cards, depending on number of prize cards) reaching turn 120 is virtually guaranteed to deck out one or both of them. In light of this, an overflow is not likely to happen and so is not a concern.
