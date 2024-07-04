@@ -28,6 +28,10 @@ This is how tutorials show changes made to files:
 - [Update confusion mechanic](Update-the-confusion-mechanic)
 - [Don't allow first turn attacks](Don't-allow-first-turn-attacks)
 
+## Improvements
+
+- [Make AI understand attacks with any energy cost combinations](Make-AI-understand-attacks-with-any-energy-cost-combinations)
+
 ## To do
 
 Feel free to contribute one of these!
@@ -44,4 +48,3 @@ Feel free to contribute one of these!
    - Only retreat once per turn;
    - Supporter cards;
 - Improvements:
-   - Make AI understand attacks with different colored energy requirements;
