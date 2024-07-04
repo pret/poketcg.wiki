@@ -546,4 +546,4 @@ Edit [src/engine/duel/ai/pkmn_powers.asm](../blob/master/src/engine/duel/ai/pkmn
  	ld c, b
 ```
 
-With that, all the core changes are made. Now the AI can make decisions based on any combination of energy costs.
+With that, all the required changes are made. Now the AI can make decisions based on any combination of energy costs.
