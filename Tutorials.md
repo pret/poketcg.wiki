@@ -31,6 +31,7 @@ This is how tutorials show changes made to files:
 ## Improvements
 
 - [Make AI understand attacks with any energy cost combinations](Make-AI-understand-attacks-with-any-energy-cost-combinations)
+- [Save space and improve performance with RST vectors](Save-space-and-improve-performance-with-RST-vectors)
 
 ## To do
 
