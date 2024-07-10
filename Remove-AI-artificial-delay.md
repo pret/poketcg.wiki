@@ -121,7 +121,7 @@ Now there is some code that dynamically switches off the delay loop through `wSk
 -	ld a, $01
 -	ld [wSkipDuelistIsThinkingDelay], a
 -	ret
-	jp ExchangeRNG
++	jp ExchangeRNG
  .confusion_damage
  	call HandleConfusionDamageToSelf
 ```
