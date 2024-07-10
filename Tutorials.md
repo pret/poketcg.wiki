@@ -32,6 +32,7 @@ This is how tutorials show changes made to files:
 
 - [Make AI understand attacks with any energy cost combinations](Make-AI-understand-attacks-with-any-energy-cost-combinations)
 - [Save space and improve performance with RST vectors](Save-space-and-improve-performance-with-RST-vectors)
+- [Remove AI artificial delay](Remove-AI-artificial-delay)
 
 ## To do
 
