@@ -117,10 +117,11 @@ Now there is some code that dynamically switches off the delay loop through `wSk
  	...
  	call PrintPokemonsAttackText
  	call WaitForWideTextBoxInput
- 	call ExchangeRNG
+-	call ExchangeRNG
 -	ld a, $01
 -	ld [wSkipDuelistIsThinkingDelay], a
- 	ret
+-	ret
+	jp ExchangeRNG
  .confusion_damage
  	call HandleConfusionDamageToSelf
 ```
