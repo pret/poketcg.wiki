@@ -22,6 +22,7 @@ This is how tutorials show changes made to files:
 ## How to add a new…
 
 - [Card (up to 254)](Add-a-new-card)
+- [Text](Add-new-text)
 
 ## Gameplay changes
 
