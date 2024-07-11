@@ -23,6 +23,7 @@ This is how tutorials show changes made to files:
 
 - [Card (up to 254)](Add-a-new-card)
 - [Text](Add-new-text)
+- [Challenge Cup prize card](Add-a-new-Challenge-Cup-prize-card)
 
 ## Gameplay changes
 
