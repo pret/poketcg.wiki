@@ -80,6 +80,8 @@ We've put the offset pointers to their own section. Next we will signal to the l
  ROMX $0c
 ```
 
+> Here we used bank `$09` as an example, but bank `$0a` and others are also empty and could be used as well.
+
 Now bank `$09` has all the text pointers, and because it's an empty bank, we will have all the space we will realistically need. Next we just need to tweak some things to accomodate this bank change. Edit [src/home/print_text.asm](../blob/master/src/home/print_text.asm):
 
 ```diff
