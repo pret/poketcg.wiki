@@ -189,7 +189,7 @@ This makes it so that the lowest significant bit of byte `$1d` in `wEventVars` r
 
 ## 5. Create gender selection screen
 
-Clearly the main point is that the player has a choice when starting a new game to select a gender. For this example we will present a screen similar to Pokémon TCG 2, before the player inputs their name. Create a new file `src/engine/menus/choose_gender`:
+Clearly the main point is that the player has a choice when starting a new game to select a gender. For this example we will present a screen similar to Pokémon TCG 2, before the player inputs their name. Create a new file src/engine/menus/choose_gender.asm:
 
 ```
 PlayerGenderSelection:
@@ -369,7 +369,7 @@ Right away in the naming screen we can add some logic to attribute a default nam
 
 ## 7. Adjust player portrait
 
-Now the player's portrait is also dependent on the gender choice. We'll add a branch in `DrawPlayerPortrait`, in [src/engine/menus/naming.asm](../blob/master/src/engine/menus/naming.asm):
+Now the player's portrait is also dependent on the gender choice. We'll add a branch in `DrawPlayerPortrait`, in [src/home/load_animation.asm](../blob/master/src/home/load_animation.asm):
 
 ```diff
  ; draws player's portrait at b,c
@@ -390,7 +390,7 @@ What's great about this modification is that it takes care of a lot of places wh
 
 ## 8. Adjust player OW sprite
 
-To adjust the OW sprite we'll tell the game to load `SPRITE_OW_MINT` instead of the male player sprite. Edit [src/engine/menus/naming.asm](../blob/master/src/engine/menus/naming.asm):
+To adjust the OW sprite we'll tell the game to load `SPRITE_OW_MINT` instead of the male player sprite. Edit [src/engine/overworld/overworld.asm](../blob/master/src/engine/overworld/overworld.asm):
 
 ```diff
  	ld b, SPRITE_ANIM_LIGHT_NPC_UP
@@ -455,7 +455,7 @@ You might expect that `DrawPlayerPortrait` that was edited in a previous step wo
  	call EnableAndClearSpriteAnimations
 ```
 
-Thus, we don't need to load saved data later when the player selects Continue From Diary. Edit [src/engine/menus/start.asm](../blob/master/src/engine/menus/start.asm):
+Thus, we don't need to load saved data later when the player selects Continue From Diary. Edit [src/engine/menus/main_menu.asm](../blob/master/src/engine/menus/main_menu.asm):
 
 ```diff
  MainMenu_ContinueFromDiary:
