@@ -324,7 +324,7 @@ And with that, we got a working selection screen which stores the player gender.
 
 ## 6. Make default name gender-specific
 
-Right away in the naming screen we can add some logic to attribute a default name to the player, depending on the selected gender. We shall keep the default male name as Mark, and add a new female name, Mint. Edit `DisplayPlayerNamingScreen` [src/engine/menus/naming.asm](../blob/master/src/engine/menus/naming.asm):
+Right away in the naming screen we can add some logic to attribute a default name to the player, depending on the selected gender. We shall keep the default male name as Mark, and add a new female name, Mint. Edit `DisplayPlayerNamingScreen` in [src/engine/menus/naming.asm](../blob/master/src/engine/menus/naming.asm):
 
 ```diff
  DisplayPlayerNamingScreen:
