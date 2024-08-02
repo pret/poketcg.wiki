@@ -53,7 +53,7 @@ Since all `Gfx` sections are pretty full, we will create a new section in ROM wh
  	INCLUDE "data/duel/animations/anims1.asm"
 ```
 
-And to include this section in ROM let's use bank `$2f`, which is empty. Edit [src/gfx.asm](../blob/master/src/gfx.asm):
+And to include this section in ROM let's use bank `$2f`, which is empty. Edit [src/layout.link](../blob/master/src/layout.link):
 
 ```diff
  	"Palettes1"
