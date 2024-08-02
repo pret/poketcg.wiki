@@ -25,6 +25,10 @@ This is how tutorials show changes made to files:
 - [Text](Add-new-text)
 - [Challenge Cup prize card](Add-a-new-Challenge-Cup-prize-card)
 
+## Port from Pokémon TCG 2
+
+- [Female character](Add-female-player-character)
+
 ## Gameplay changes
 
 - [Update confusion mechanic](Update-the-confusion-mechanic)
