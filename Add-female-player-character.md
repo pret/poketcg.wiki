@@ -2,8 +2,15 @@ In the sequel the player has the option to play as a female character, Mint. We'
 
 ## Contents
 
-1. [Remove delay logic](#1-remove-delay-logic)
-2. [Disallow opponent attack on first turn](#2-remove-rest-of-logic-regarding-the-delay)
+1. [Add female player graphics](#1-add-female-player-graphics)
+2. [Create a new portrait](#2-create-a-new-portrait)
+3. [Create a new OW sprite](#3-create-a-new-ow-sprite)
+4. [Add new event flag for player gender](#4-add-new-event-flag-for-player-gender)
+5. [Create gender selection screen](#5-create-gender-selection-screen)
+6. [Make default name gender-specific](#6-make-default-name-gender-specific)
+7. [Adjust player portrait](#7-adjust-player-portrait)
+8. [Adjust player OW sprite](#8-adjust-player-ow-sprite)
+9. [Adjust Main Menu screen](#9-adjust-main-menu-screen)
 
 ## 1. Add female player graphics
 
