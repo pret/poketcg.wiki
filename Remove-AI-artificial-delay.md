@@ -65,7 +65,12 @@ Now there is some code that dynamically switches off the delay loop through `wSk
  	ldtx hl, DuelistIsThinkingText
  	call DrawWideTextBox_PrintTextNoDelay
  	call AIDoAction_Turn
+```
 
+And further down in `AIMakeDecision`:
+
+```diff
+ AIMakeDecision:
  	...
 
  	ld a, [wDuelFinished]
