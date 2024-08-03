@@ -348,7 +348,9 @@ Right away in the naming screen we can add some logic to attribute a default nam
  	; set the default name.
  	ld de, sPlayerName
  	ld bc, NAME_BUFFER_LENGTH
-@@ -34,11 +41,16 @@ DisplayPlayerNamingScreen:
+
+ 	...
+
  	call DisableSRAM
  	ret
  
