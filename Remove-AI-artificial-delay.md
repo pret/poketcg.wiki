@@ -67,8 +67,6 @@ Now there is some code that dynamically switches off the delay loop through `wSk
  	call AIDoAction_Turn
 ```
 
-And further down in `AIMakeDecision`:
-
 ```diff
  AIMakeDecision:
  	...
