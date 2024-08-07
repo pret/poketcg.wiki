@@ -431,22 +431,20 @@ Besides the change in sprite, we also attributed the blue NPC color to the playe
 
 Almost done! As the last step, we will tweak the Main Menu screen so that it reflects the gender selection made by the player if there is save data. It would be weird to show the male character when the gender choice was female!
 
-You might expect that `DrawPlayerPortrait` that was edited in a previous step would take care of this, but there's a caveat: `wEventVars` isn't loaded into WRAM until the player chooses the Continue From Diary option. The result is that the bit is 0 by default and so the game assumes a male portrait. This doesn't work for what we intent to achieve since we have to know the value of the event flag. Change `HandleTitleScreen` so that it loads all saved data (if there is actual save data), in [src/engine/menus/start.asm](../blob/master/src/engine/menus/start.asm):
+You might expect that `DrawPlayerPortrait` that was edited in a previous step would take care of this, but there's a caveat: `wEventVars` isn't loaded into WRAM until the player chooses the Continue From Diary option. The result is that the bit is 0 by default and so the game assumes a male portrait. This doesn't work for what we intend to achieve since we have to know the value of the event flag. Change `HandleTitleScreen` so that it loads only the event flags from SRAM (if there is actual save data), in [src/engine/menus/start.asm](../blob/master/src/engine/menus/start.asm):
 
 ```diff
  HandleTitleScreen:
  
  .start_menu
  	call CheckIfHasSaveData
-+	ld a, [wHasSaveData]
-+	or a
-+	jr z, .skip_load_data
-+	farcall Func_c1ed
-+.skip_load_data
++       ld a, [wHasSaveData]
++       or a
++       call nz, LoadEventsFromSRAM
  	call HandleStartMenu
  
- ; new game
-@@ -73,7 +78,7 @@ HandleTitleScreen:
+ 	...
+
  	cp START_MENU_CARD_POP
  	jr nz, .continue_duel
  	call ShowCardPopCGBDisclaimer
@@ -457,38 +455,23 @@ You might expect that `DrawPlayerPortrait` that was edited in a previous step wo
  	call EnableAndClearSpriteAnimations
 ```
 
-Thus, we don't need to load saved data later when the player selects Continue From Diary. Edit [src/engine/menus/main_menu.asm](../blob/master/src/engine/menus/main_menu.asm):
+And just below write this new routine, `LoadEventsFromSRAM`:
 
 ```diff
- MainMenu_ContinueFromDiary:
- 	ld a, MUSIC_STOP
- 	call PlaySong
- 	call ValidateBackupGeneralSaveData
- 	jr nc, MainMenu_NewGame
--	farcall Func_c1ed
- 	farcall SetMainSGBBorder
- 	call EnableSRAM
- 	xor a
-```
+        farcall ValidateBackupGeneralSaveData
+        ret
 
-Lastly we will make it so that if there's no save data, then no portrait is actually drawn in the Main Menu. Edit [src/engine/menus/start.asm](../blob/master/src/engine/menus/start.asm) again:
-
-```diff
++LoadEventsFromSRAM:
++       ld hl, sEventVars
++       ld de, wEventVars
++       ld bc, EVENT_VAR_BYTES
++       call EnableSRAM
++       call CopyDataHLtoDE
++       jp DisableSRAM
++
+ ; handles printing the Start Menu
+ ; and getting player input and choice
  HandleStartMenu:
- 	...
- 	call EnableAndClearSpriteAnimations
- 	xor a
- 	ld [wLineSeparation], a
--	call .DrawPlayerPortrait
-+
-+	; only draw player portrait if there's save data
-+	ld a, [wHasSaveData]
-+	or a
-+	call nz, .DrawPlayerPortrait
-+
- 	call .SetStartMenuParams
- 
- 	ld a, $ff
 ```
 
 And presto! You've successfully added a new player character option and selection screen. What's stopping you from creating more character options now?
