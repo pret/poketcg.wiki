@@ -4,6 +4,7 @@ In this tutorial we'll go through how to add new text. As an example, we'll add 
 
 1. [Add text pointer and text data](#1-add-text-pointer-and-text-data)
 2. [Move text offsets to their own bank](#2-move-text-offsets-to-their-own-bank)
+3. [Add empty text entry](#3-add-empty-text-entry)
 
 ## 1. Add text pointer and text data
 
@@ -107,6 +108,35 @@ Finally, modify the `textpointer` macro in [src/macros/data.asm](../blob/master/
 +	db ((\1 + ($4000 * (BANK(\1) - 1))) - (STARTOF("Text 1") + ($4000 * (BANK("Text 1") - 1)))) >> 16
  	const \1_
  	EXPORT \1_
+```
+
+## 3. Add empty text entry
+
+Due to technical reasons, now we have to explicitly handle the case where we need to show an empty text (text ID `NULL`). For that we simply add new text to [src/text/text1.asm](../blob/master/src/text/text1.asm):
+
+```diff
++NullText:
++       done
++
+ HandText:
+        text "Hand"
+        done
+```
+
+> The reason the null text ID no longer works is that the first entry in `TextOffsets` served as the actual text to be printed in case a `NULL` is passed as a parameter to `GetTextOffsetFromTextID`. This the entry is just `$00`, then the string is terminated immediately. This no longer works because the first text in the text ROM bank is `HandText`.
+
+Here `NullText` is just an empty string with a terminating byte. Now edit [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.asm):
+
+```diff
+-       const_def 1
++       const_def
+
+ TextOffsets::
+-       dwb $0000, $00                                                 ; 0x0000
++       textpointer NullText                                           ; 0x0000
+        textpointer HandText                                           ; 0x0001
+        textpointer CheckText                                          ; 0x0002
+        textpointer AttackText                                         ; 0x0003
 ```
 
 With all that done, now you can add text IDs and not worry about potential bank overflows.
