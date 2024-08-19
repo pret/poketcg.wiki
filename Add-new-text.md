@@ -123,7 +123,7 @@ Due to technical reasons, now we have to explicitly handle the case where we nee
         done
 ```
 
-> The reason the null text ID no longer works is that the first entry in `TextOffsets` served as the actual text to be printed in case a `NULL` is passed as a parameter to `GetTextOffsetFromTextID`. This the entry is just `$00`, then the string is terminated immediately. This no longer works because the first text in the text ROM bank is `HandText`.
+> The reason the null text ID no longer works is that the first entry in `TextOffsets` served as the actual text to be printed in case a `NULL` is passed as a parameter to `GetTextOffsetFromTextID`. Since this entry is just `$00`, then the string is terminated immediately. This no longer works because the first text in the text ROM bank is `HandText`, which is used for the `NULL` case.
 
 Here `NullText` is just an empty string with a terminating byte. Now edit [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.asm):
 
