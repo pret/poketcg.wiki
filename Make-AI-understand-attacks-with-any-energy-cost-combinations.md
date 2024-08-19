@@ -167,11 +167,11 @@ CheckEnergyNeededForAttack:
 +	jr nz, .loop_tally_energies_in_use
  
  	; colorless
- 	ld a, [de]
+- 	ld a, [de]
++ 	ld a, [hl]
  	swap a
--	and %00001111
-+	and %1111
- 	ld b, a ; colorless energy still needed
+	and %00001111
+ 	ld b, a ; colorless energy needed overall
 -	ld a, [wTempLoadedAttackEnergyCost]
 -	ld hl, wTempLoadedAttackEnergyNeededAmount
 -	sub [hl]
