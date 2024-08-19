@@ -281,13 +281,14 @@ Also edit `CheckIfNoSurplusEnergyForAttack` in the same file:
 +	jr nz, .loop_tally_energies_in_use
  
  	; colorless
- 	ld a, [de]
+- 	ld a, [de]
++ 	ld a, [hl]
  	swap a
 -	and %00001111
 -	ld b, a
 -	ld hl, wTempLoadedAttackEnergyCost
 +	and %1111
-+	ld b, a ; colorless energy still needed
++	ld b, a ; colorless energy needed overall
  	ld a, [wTotalAttachedEnergies]
 -	sub [hl]
 +	sub c
