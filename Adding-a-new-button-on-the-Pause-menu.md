@@ -1,11 +1,13 @@
 In this tutorial we are going to Add a new button to the Pause Menu and Expand its size.
+
 ## **Contents**
-1. [Expading the size of the Menu](https://github.com/pret/poketcg/wiki/_new#1-expanding-the-size-of-the-menu)
 
-2. [Adding the new option](https://github.com/pret/poketcg/wiki/_new#2-adding-the-new-option)
+1. [Expanding the size of the Menu](#1-expanding-the-size-of-the-menu)
+2. [Adding the new option](#2-adding-the-new-option)
+3. [The final changes](#3-the-final-changes)
 
-3. [The final changes](https://github.com/pret/poketcg/wiki/_new#3-the-final-changes)
 ## **1. Expanding the size of the Menu**
+
 First we will have to expand the pause menu to be able to add the new option. Edit the file in [src/engine/menus/gift_center.asm](https://github.com/pret/poketcg/blob/master/src/engine/menus/gift_center.asm):
 ```diff
  Unknown_10d98:
@@ -25,6 +27,7 @@ First we will have to expand the pause menu to be able to add the new option. Ed
 Here what we basically do is change the dimensions of the Menu (from 8x14 to 8x16) and expand the number of places that the cursor can go through.
 
 ## **2. Adding the New Option**
+
 Now that we have expanded the Menu we can add a new option to it, for this tutorial we will add the **"Read Mail"** option from the PC. Edit the file in [src/engine/overworld/overworld.asm](https://github.com/pret/poketcg/blob/master/src/engine/overworld/overworld.asm):
 ```diff
 .wait_input
@@ -47,25 +50,25 @@ PauseMenuPointerTable:
 	dw PauseMenu_Diary
 	dw PauseMenu_Deck
 	dw PauseMenu_Card
-+       dw PauseMenu_Read_Mail
++       dw PauseMenu_ReadMail
 	dw PauseMenu_Config
 	dw PauseMenu_Exit
 ```
 In this table you will find the options available in the Pause Menu which are defined below this one, what we will do is add this new option and we will define this below:
 ```diff
-+ PauseMenu_Read_Mail:
++ PauseMenu_ReadMail:
 +	xor a
 +	ldh [hSCX], a
 +	ldh [hSCY], a
 +	call Set_OBJ_8x16
 +	farcall SetDefaultPalettes
 +	farcall PCMenu_ReadMail
-+	call Set_OBJ_8x8
-+	ret	
++	jp Set_OBJ_8x8
 ```
 With this we now have a function that will directly open the **"Read Mail"** option in the Pause Menu.
 
 ## **3. The final changes**
+
 Now that we have the menu configured we have to deal with the simplest and easiest thing, the names of the options. Edit [src/text/text3.asm](../blob/master/src/text/text3.asm):
 ```diff
 PauseMenuOptionsText:
