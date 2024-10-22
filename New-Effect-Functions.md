@@ -2,6 +2,4 @@ This folder contains a repository for new effects that can be programmed into th
 
 # Contents
 
-### Energy Burst _(damage Equals number of energies on both active pokemon)_
-
-- IDK how to link please help
+- [Energy Burst](https://github.com/pret/poketcg/wiki/Energy-Burst-Damage-equals-the-number-of-Energies-on-Both-Active-Pokemon) _(damage Equals number of energies on both active pokemon)_
