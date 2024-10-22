@@ -2,15 +2,15 @@ The energy burst effect, as seen in Gardevoir (EX Ruby and Sapphire 7/109) deals
 
 1) First, go to Effect Commands and write the following somewhere within it:
 
-```
-        EnergyBurstEffectCommands:
+```asm
+EnergyBurstEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyBurstEffect
 	dbw EFFECTCMDTYPE_AI, EnergyBurstAIEffect
 ```
 
 2) Next, go to effect functions and find some space. We will be using the Psywave effect function (does 10x per defending pokemon's energy), then attaching a Psychic effect code within SwapTurn labels. This means it will count the number of your opponent's active pokemon's energy, then yours, sum them up and do 10 damage for each. We also need to get the AI to calculate the damage it would do, so add a simple call to the function and set the AI's damage expectations. 
 
-```
+```asm
 EnergyBurstEffect:
         call GetEnergyAttachedMultiplierDamage ; this is the Psywave code
 	ld hl, wDamage
