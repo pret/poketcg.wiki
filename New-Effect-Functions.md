@@ -2,4 +2,7 @@ This folder contains a repository for new effects that can be programmed into th
 
 # Contents
 
-Link 1
+## Deal Damage Equal to the Energies on Both Active Pokemon
+
+- Step 1
+- step2
