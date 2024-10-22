@@ -9,7 +9,9 @@ This is how tutorials show changes made to files:
 ## Contents
 - [Assembly programming](#assembly-programming)
 - [How to add a new…](#how-to-add-a-new)
+- [Port from Pokémon TCG 2](#port-from-pokémon-tcg-2)
 - [Gameplay changes](#gameplay-changes)
+- [Improvements](#Improvements)
 - [To do](#to-do)
 
 ## Assembly programming
@@ -25,6 +27,7 @@ This is how tutorials show changes made to files:
 - [Text](Add-new-text)
 - [Challenge Cup prize card](Add-a-new-Challenge-Cup-prize-card)
 - [New button on the Pause Menu](https://github.com/pret/poketcg/wiki/Adding-a-new-button-on-the-Pause-menu)
+- [New Effect Functions (various)](https://github.com/pret/poketcg/wiki/New-Effect-Functions)
 
 ## Port from Pokémon TCG 2
 
