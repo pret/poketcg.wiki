@@ -2,7 +2,6 @@ This folder contains a repository for new effects that can be programmed into th
 
 # Contents
 
-### Deal Damage Equal to the Energies on Both Active Pokemon
+### Energy Burst _(damage Equals number of energies on both active pokemon)_
 
-- Step 1
-- step2
+- IDK how to link please help
