@@ -3,11 +3,11 @@ This tutorial will focus on creating both versions of the Energy Burst effect, a
 1) First, we need to add the following code to [src/engine/duel/effect_commands.asm](../blob/master/src/engine/duel/effect_commands.asm):
 
 ```asm
-EnergyBurstSetDamageEffectCommands:
+EnergyBurst10xDamageEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyBurst_10xDamageEffect
 	dbw EFFECTCMDTYPE_AI, EnergyBurst_10xDamageEffect
 
-EnergyBurstAddedDamageEffectCommands:
+EnergyBurst10MoreDamageEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyBurst_10MoreDamageEffect
 	dbw EFFECTCMDTYPE_AI, EnergyBurst_10MoreDamageEffect
 ```
@@ -33,7 +33,7 @@ EnergyBurst_10xDamageEffect:
 ; counts the total amount of Energy attached to both Active Pokémon.
 ; each Double Colorless Energy counts as 2 Energy.
 ; preserves bc and hl
-; input:
+; output:
 ;	a = total amount of Energy attached to both Active Pokémon
 CountEnergyAttachedToBothActivePkmn:
 	ld e, PLAY_AREA_ARENA
