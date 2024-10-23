@@ -59,15 +59,13 @@ EnergyBurst_10MoreDamageEffect:
 	add hl, de
 	ld a, h
 	or a
+	jr nz, .cap_damage ; set damage to 250 if total damage exceeded 1 byte (more than 255)
+	; total damage will fit in 1 byte (0-255)
 	ld a, l
-	jr z, .set_damage ; use the damage in hl if the resulting number will fit in 1 byte (0-255)
-	; total damage exceeded 1 byte (> 255), so we should cap it at 250
+	jp SetDefiniteDamage
+.cap_damage
 	ld a, 250
-.set_damage
-	ld [wDamage], a
-	ld [wAIMinDamage], a
-	ld [wAIMaxDamage], a
-	ret
+	jp SetDefiniteDamage
 ```
 
 3) In [src/data/cards.asm](../blob/master/src/data/cards.asm), there is one last thing we have to do to get the AI to understand the attack. In the Flags section of the Energy Burst attack, you will need to change the flags 2 byte and the effect parameter byte, like so:
