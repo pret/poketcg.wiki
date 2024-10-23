@@ -1,6 +1,6 @@
-This tutorial will focus on the simple, yet fun, effect of dealing damage / more damage based upon the defending pokemon's retreat cost. This one is quite simple to understand. In this first section, we will make an attack that does 10 times the defending pokemon's retreat cost, and and s attack that does a base damage, then 10 more for each colorless in the defending pokemon's retreat cost.
+This tutorial will focus on the simple, yet fun, effect of dealing damage based on the Defending Pokémon's Retreat Cost. This one is quite simple to understand. In this first section, we will define the effect commands for an attack that does 10 times the Defending Pokémon's Retreat Cost and another attack that will add 10 more damage for each Colorless Energy symbol in the Defending Pokémon's Retreat Cost.
 
-1. This will be the attack that does 10x the defending pokemon's retreat cost. First, let's define some effect commands:
+1. First, we need to add the following to [src/engine/duel/effect_commands.asm](../blob/master/src/engine/duel/effect_commands.asm):
 
 ```asm
 
@@ -18,27 +18,26 @@ Do10MorePerOppRCEffectCommands:		;Does Set damage +10 for each * in DFP's Retrea
 We only have two commands for each attack: one for the player, and one for the AI to understand it. Since this effect is very simple, the AI can just call the effect like the player can. As always, name these effects however you like. 
 
 
-2. Now for effect functions, which for this attack is actually super easy:
+2. Next, we need to create the actual attack effects in [src/engine/duel/effect_functions.asm](../blob/master/src/engine/duel/effect_functions.asm)
 
 ```asm
 
+; output:
+;	a = 10 * Defending Pokémon's adjusted Retreat Cost (accounting for things like Retreat Aid)
 RCPlusDamageCalc:
         call SwapTurn
 	ld e, PLAY_AREA_ARENA
-	call GetPlayAreaCardRetreatCost ; gets the DFP's retreat cost
+	call GetPlayAreaCardRetreatCost
 	call SwapTurn
-	call ATimes10 ; multiplies result by 10
-        ret ; returns to...
+	jp ATimes10 ; multiplies result by 10
 
 LowKickEffect: 
 	call RCPlusDamageCalc ; calls the calculation by the above function
-	call SetDefiniteDamage ; and does a set damage
-	ret
+	jp SetDefiniteDamage  ; and sets the attack's damage to the result
 
 GrassKnotEffect:
         call RCPlusDamageCalc ; calls the calculation by the above function
-	call AddToDamage ; But this one ADDS to damage, instead of setting it.
-	ret
+	jp AddToDamage        ; and adds the result to the attack's base damage
 
 ```
 
