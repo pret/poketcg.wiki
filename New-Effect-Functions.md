@@ -6,4 +6,4 @@ This folder contains a repository for new effects that can be programmed into th
 -_Deals damage equal to the number of energies on both active pokemon._
 
 ### [Choices Within Attacks](https://github.com/pret/poketcg/wiki/Choices-Within-Attacks)
--_Allows the player to pick a choice as an attack is being made.
+-_Allows the player to pick a choice as an attack is being made._
