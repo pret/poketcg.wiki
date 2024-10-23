@@ -1,8 +1,8 @@
 In this tutorial, we will learn how to create something with nearly infinite potential: the ability to select an attack, and then select one of two options which alter that attack. This is useful for making attacks which require more thinking than usual, as well as making them more exciting in general. 
 
-For this tutorial's example, we will refer to Flareon's Flare Blitz attack in Pokemon TCG Neo, as it is a simple example. This attack allows the player to choose to do have an additional effect: +30 damage on attack, but with 30 recoil damage, or to do the attack as is. This means that Flareon's Flare Blitz is capable of either doing 30 damage, or 60 damage but with 30 recoil.
+For this tutorial's example, we will refer to Flareon's Flare Blitz attack in Pokemon TCG Neo, as it is a simple example. This attack allows the player to choose to use the attack with no effect or to have the Attacking Pokémon do 30 more damage to the Defending Pokémon and then do 30 damage to itself. This means that Flareon's Flare Blitz is capable of either doing 30 damage, or 60 damage but with 30 recoil.
 
-1. First, we will be making a text definition.
+1. First, we will be making a text definition. ([check here](Add-new-text) for a tutorial on adding new texts):
 
 ```asm
 FlareBlitzYesNoText:
@@ -12,9 +12,11 @@ FlareBlitzYesNoText:
 ```
 This is the text that will show up on the attack menu after the player selects Flare Blitz. The yes and no options are spaced exactly where the cursors will be during the selection process. 
 
-2. Next, we will make the effect commands. You can of course rename then to whatever you want, but in this example, because Flareon is the only pokemon in Neo that uses this particular modal option, the effect functions are named after it. 
+2. Next, we will put the effect commands in [src/engine/duel/effect_commands.asm](../blob/master/src/engine/duel/effect_commands.asm). You can of course rename then to whatever you want, but in this example, because Flareon is the only Pokémon in Neo that uses this particular modal option, the effect functions are named after it.
 
-```asm CanDo30ButRecoilEffectCommands:		;Yes/No: Do 30 more damage in exchange for 30 recoil damage
+```asm
+; Yes/No: Do 30 more damage in exchange for 30 recoil damage
+CanDo30ButRecoilEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FlareonDamageEffect
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, PlayerYesNoFlareonEffect
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FlareonRecoilEffect
@@ -22,69 +24,76 @@ This is the text that will show up on the attack menu after the player selects F
 	dbw EFFECTCMDTYPE_AI, FlareonFB_AIEffect 
 	db  $00
 ```
-3. Now we will go into effect functions for the player, which are the first three in the effect commands above.
+3. Now, we will go into [src/engine/duel/effect_functions.asm](../blob/master/src/engine/duel/effect_functions.asm) and create the effect functions for the player, which are the first three in the above effect commands.
 
-```asm 
+```asm
+; output:
+;	[hTemp_ffa0] = whichever option the Player selected (0 = "Yes", 1 = "No")
 PlayerYesNoFlareonEffect:
 	bank1call DrawDuelMainScene ; draws a screen for the player to select from
 	ldtx hl, FlareonYesNoText ; loads the text we made in step 1
 	call TwoItemHorizontalMenu ; defines that this text contains 2 menu items (yes/no)
 	ldh a, [hKeysHeld] ; loads the player's input
 	and B_BUTTON
+	jr nz, PlayerYesNoFlareonEffect ; this forces the player to select either "Yes" or "No", can't exit
 	ldh a, [hCurMenuItem] ; stores the result in a
-	jr nz, PlayerYesNoFlareonEffect ; this forces the player to select wither yes or no, can't exit
-	ldh a, [hCurMenuItem]
 	ldh [hTemp_ffa0], a ; loads what the player selected into hTemp_ffa0
 	ret
 
+; preserves all registers except af
+; input:
+;	[hTemp_ffa0] != 0:  immediately return without applying the effect
 FlareonDamageEffect:
-	ldh a, [hTemp_ffa0] ; loads what the player selected
+	ldh a, [hTemp_ffa0]
 	or a
-	ret nz ; ; if "no was selected, return and don't come back
-	ld a, ATK_ANIM_FLARE_BLITZ ; otherwise load this animation
+	ret nz ; return if "Yes" wasn't selected
+	; otherwise, load the correct animation and increase the damage by 30
+	ld a, ATK_ANIM_FLARE_BLITZ
 	ld [wLoadedAttackAnimation], a
-	ld a, 30 ; and do 30 more damage!
-	call AddToDamage
-	ret
+	ld a, 30
+	jp AddToDamage
 
+; input:
+;	[hTemp_ffa0] != 0:  immediately return without applying the effect
 FlareonRecoilEffect:
-	ldh a, [hTemp_ffa0] ; loads the choice
+	ldh a, [hTemp_ffa0]
 	or a
-	ret nz ; if "no was selected, return and don't come back
-	ld a, 30 ; otherwise, do 30 to self. 
-	call DealRecoilDamageToSelf
-	ret
+	ret nz ; return if "Yes" wasn't selected
+	; otherwise, the Attacking Pokémon does 30 damage to itself
+	ld a, 30
+	jp DealRecoilDamageToSelf
 ```
 
-That's it for the player! But the AI definitely will not understand this. We will have to give it some logic. 
+That's it for the Player! But the AI still doesn't understand the effect. We will have to give the AI its own logic. 
 
-4. How you do the AI logic will vary a lot depending on what the effect of your choice will be, and what you want the AI to prioritize. In this particular example, we will tell the AI to always select "yes" if the defending pokemon's HP is above 31, but always "no" if the HP is below 31. This is just a simple logic so that the AI will try to KO the defending pokemon as much as possible, but not resort to self damage if just 30 damage will KO it. Again, it is possible in this example to have the AI always choose "yes" even at the risk of self KO, or the opposite and always select "no". 
+4. How you do the AI logic will vary a lot depending on what the effect of your choice will be, and what you want the AI to prioritize. In this particular example, we will tell the AI to always select "Yes" if the Defending Pokémon's HP is above 30 and "No" if its HP is between 0 and 30. This is just a simple logic so that the AI will try to KO the Defending Pokémon as much as possible, but not resort to self damage if the base damage is enough to KO the Defending Pokémon. Again, it is possible in this example to have the AI always choose "Yes" even at the risk of self KO, or the opposite and always select "No". 
 
-Go back to effect functions,
+Go back to [src/engine/duel/effect_functions.asm](../blob/master/src/engine/duel/effect_functions.asm)
 
 ```asm
+; preserves bc and hl
 FlareonFB_AIEffect:
 	ld a, 30
 	lb de, 30, 60 ; The AI now knows it will do either 30 or 60 damage.
 	jp SetExpectedAIDamage
 
-
+; preserves bc and de
+; output:
+;	[hTemp_ffa0] = whichever option the AI selected (0 = "Yes", 1 = "No")
 FlareonFB_AISelectEffect:
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	add DUELVARS_ARENA_CARD_HP
-	call GetNonTurnDuelistVariable ; These functions check the HP of the DFP
-	cp 31 ; subtracts 31 from the result
-	jr c, .LessThan31HP ; If DFP has 40+ HP, go to this option
-	jr nc, .MoreThan31HP ; otherwise, go to this option.
-
-.LessThan31HP
-	ld a, 1 ; 1 = "No"
-	ldh [hTemp_ffa0], a ; Load "No" into a
+	ld a,  DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	; a = Defending Pokémon's current HP
+	cp 31
+	jr nc, .more_than_30_hp
+	; base damage can already KO
+	ld a, 1 ; "No"
+	ldh [hTemp_ffa0], a
 	ret
 
-.MoreThan31HP
-	ld a, 0 ; 0 = "Yes"
-	ldh [hTemp_ffa0], a ; Load "Yes" into a
+.more_than_30_hp
+	xor a ; "Yes"
+	ldh [hTemp_ffa0], a
 	ret
 ```
 
