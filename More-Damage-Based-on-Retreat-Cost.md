@@ -4,12 +4,14 @@ This tutorial will focus on the simple, yet fun, effect of dealing damage based 
 
 ```asm
 
-Do10PerOppRCEffectCommands:		;Does 10 damage for every * in opp's retreat cost.
+; sets attack's damage to 10 times the Defending Pokémon's adjusted Retreat Cost
+Do10PerOppRCEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LowKickEffect
 	dbw EFFECTCMDTYPE_AI, LowKickEffect
 	db  $00
 
-Do10MorePerOppRCEffectCommands:		;Does Set damage +10 for each * in DFP's Retreat.
+; increases attack's damage by 10 times the Defending Pokémon's adjusted Retreat Cost 
+Do10MorePerOppRCEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, GrassKnotEffect
 	dbw EFFECTCMDTYPE_AI, GrassKnotEffect
 	db  $00
