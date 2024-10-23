@@ -5,7 +5,7 @@ This folder contains a repository for new effects that can be programmed into th
 ### [Choices Within Attacks](https://github.com/pret/poketcg/wiki/Choices-Within-Attacks)
 -_Allows the player to pick a choice as an attack is being made._
 
-### [Energy Burst](https://github.com/pret/poketcg/wiki/Energy-Burst-(Damage-equals-the-number-of-Energies-on-Both-Active-Pokemon))
+### [Energy Burst](https://github.com/pret/poketcg/wiki/Energy-Burst-(damage-based-on-the-total-amount-of-Energy-attached-to-both-Active-Pokemon))
 -_An attack effect that does damage based on the total amount of Energy attached to both Active Pokémon._
 
 ### [More Damage Based on Retreat Cost](https://github.com/pret/poketcg/wiki/More-Damage-Based-on-Retreat-Cost)
