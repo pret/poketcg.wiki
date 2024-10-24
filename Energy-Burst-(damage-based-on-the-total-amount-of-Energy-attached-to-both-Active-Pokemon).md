@@ -50,8 +50,8 @@ CountEnergyAttachedToBothActivePkmn:
 ; preserves bc
 EnergyBurst_10MoreDamageEffect:
 	call CountEnergyAttachedToBothActivePkmn
-	ld h, a
-	ld l, 10
+	ld l, a
+	ld h, 10
 	call HtimesL ; added damage is 10 * total Energy
 	ld a, [wDamage]
 	ld e, a
@@ -59,12 +59,11 @@ EnergyBurst_10MoreDamageEffect:
 	add hl, de
 	ld a, h
 	or a
-	jr nz, .cap_damage ; set damage to 250 if total damage exceeded 1 byte (more than 255)
-	; total damage will fit in 1 byte (0-255)
 	ld a, l
-	jp SetDefiniteDamage
-.cap_damage
+	jr z, .set_damage ; use the damage in hl if it can fit in 1 byte (0-255)
+	; otherwise, cap the damage to 250
 	ld a, 250
+.set_damage
 	jp SetDefiniteDamage
 ```
 
