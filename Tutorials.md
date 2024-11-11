@@ -40,7 +40,7 @@ This is how tutorials show changes made to files:
 
 ## Improvements
 
-- [Make AI understand attacks with any energy cost combinations](Make-AI-understand-attacks-with-any-energy-cost-combinations)
+- [Make AI be able to use attacks with any energy color combinations](Make-AI-be-able-to-use-attacks-with-any-energy-color-combination)
 - [Save space and improve performance with RST vectors](Save-space-and-improve-performance-with-RST-vectors)
 - [Remove AI artificial delay](Remove-AI-artificial-delay)
 
