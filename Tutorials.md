@@ -56,6 +56,7 @@ Feel free to contribute one of these!
    - coins (like in Pokémon TCG 2);
    - location in OW map;
    - status condition (Burn);
+   - impossible cards (Electrode Lv. 40 and Ditto Lv. 20);
 - Gameplay changes:
    - Only retreat once per turn;
    - Supporter cards;
