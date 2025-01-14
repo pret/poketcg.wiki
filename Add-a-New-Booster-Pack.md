@@ -265,7 +265,7 @@ We should also put another entry at the end of `BoosterScenesAndNameTexts` in th
 
 ## 4. Updating the Card Album
 
-It's also important that we include the new booster pack in the Card Album, which can be accessed from the PC menu. There's a lot to edit, but fortunately it's all contained inside the one file: [src/engine/menu/card_album.asm](../blob/master/src/engine/menu/card_album.asm).
+It's also important that we include the new booster pack in the Card Album, which can be accessed from the PC menu. There's a lot to edit, but fortunately it's all contained inside the one file: [src/engine/menus/card_album.asm](../blob/master/src/engine/menus/card_album.asm).
 
 To start things off, go to `CreateCardSetListAndInitListCoords`, and add another section before the one for Laboratory.
 
@@ -360,7 +360,7 @@ When the player doesn't have any Promotional Cards, the game replaces that menu 
 ```
 
 
-The last thing to edit in [src/engine/menu/card_album.asm](../blob/master/src/engine/menu/card_album.asm) is the list of menu data located at the end of the file, still within the `CardAlbum` function. More specifically, the print coordinates for each of the booster pack names needs to be updated now that the menu items are single-spaced; there's also one more entry since we added another booster pack. *(Note that the coordinates are different in poketcg_v2 and will need to be adjusted.)*
+The last thing to edit in [src/engine/menus/card_album.asm](../blob/master/src/engine/menus/card_album.asm) is the list of menu data located at the end of the file, still within the `CardAlbum` function. More specifically, the print coordinates for each of the booster pack names needs to be updated now that the menu items are single-spaced; there's also one more entry since we added another booster pack. *(Note that the coordinates are different in poketcg_v2 and will need to be adjusted.)*
 
 ```diff
  .BoosterPacksMenuData
@@ -491,7 +491,7 @@ Next, go to [src/constants/card_data_constants.asm](../blob/master/src/constants
 <br/>
 
 
-The next constant will need to be added to [src/constants/menu_constants.asm](../blob/master/src/constants/menu_constants.asm). We'll be defining the total number of cards that the new booster pack will contain. For this example, let's assume that the new booster pack will contain only 10 cards. The absolute maximum number of cards that a booster pack can contain is defined in wram as 60 cards, but you should be able to use as many as 80 cards without running into any problems. *Note that in poketcg_v2, these constants were deleted, and the information was moved to `CardAlbum.CardSetTotals` in [src/engine/menu/card_album.asm](https://github.com/Sha0den/poketcg_v2/blob/main/src/engine/menus/card_album.asm), as it was never referenced outside of that file/function.*
+The next constant will need to be added to [src/constants/menu_constants.asm](../blob/master/src/constants/menu_constants.asm). We'll be defining the total number of cards that the new booster pack will contain. For this example, let's assume that the new booster pack will contain only 10 cards. The absolute maximum number of cards that a booster pack can contain is defined in wram as 60 cards, but you should be able to use as many as 80 cards without running into any problems. *Note that in poketcg_v2, these constants were deleted, and the information was moved to `CardAlbum.CardSetTotals` in [src/engine/menus/card_album.asm](https://github.com/Sha0den/poketcg_v2/blob/main/src/engine/menus/card_album.asm), as it was never referenced outside of that file/function.*
 
 ```diff
  	DEF NUM_CARDS_COLOSSEUM   EQU 56
