@@ -2,12 +2,11 @@ This tutorial will explain how to add a new booster pack to the game. This guide
 
 ## Contents
 
-1. [Adding Graphics for the New Booster Pack](#1-adding-graphics-for-the-new-booster-pack)
+1. [Creating the Necessary Graphics Files](#1-creating-the-necessary-graphics-files)
 2. [Editing the Remaining Data Files](#2-editing-the-remaining-data-files)
-3. [Updating the Core Engine Files](#3-updating-the-core-engine-files)
-4. [Updating the Card Album](#4-updating-the-card-album)
-5. [Adding All of the New Constants](#5-adding-all-of-the-new-constants)
-6. [Giving the Booster Pack to the Player](#6-giving-the-booster-pack-to-the-player)
+3. [Updating the Card Album](#3-updating-the-card-album)
+4. [Defining All of the New Constants](#4-defining-all-of-the-new-constants)
+5. [Awarding the Booster Pack to the Player](#5-awarding-the-booster-pack-to-the-player)
 
 
 <br/>
@@ -110,7 +109,7 @@ And then, add the corresponding entries to `Tilesets` in [src/engine/gfx/tileset
 
 ## 2: Editing the Remaining Data Files
 
-All of the actual booster pack data can be found at [src/data/booster_packs.asm](../blob/master/src/data/booster_packs.asm).
+The main booster pack data can be found at [src/data/booster_packs.asm](../blob/master/src/data/booster_packs.asm).
 First, we need to define the rarity distribution, located at the top of the file. As always, you can adjust these ratios however you wish, but for this tutorial, we'll simply copy the distribution used for Laboratory, namely 0 Energy cards, 6 Common cards, 3 Uncommon cards and 1 Rare card.
 
 ```diff
@@ -155,26 +154,49 @@ You can insert the new booster variant(s) anywhere in [src/data/booster_packs.as
 
 <br/>
 
-We'll also need to edit some of the card data, which can be found in [src/data/cards.asm](../blob/master/src/data/cards.asm). The following example will show how to move the Bulbasaur card from the Evolution booster to the Genesis booster, but you can edit whichever cards you want. Just be sure to adjust the total number of cards in the set during [Step 5](#5-adding-all-of-the-new-constants) to match the number of cards that were assigned to the new booster. It's also a good idea to have at least as many cards in the set as there are in the booster pack. For this example, that means putting at least 6 Common cards, 3 Uncommon cards and 1 Rare card in the Genesis set.
+We now need to reference the data that was just created. Open [src/engine/booster_packs.asm](../blob/master/src/engine/booster_packs.asm), and scroll down to `BoosterDataJumpTable`. Add an entry for the neutral variant that we defined during the previous step. If you created additional variants, then you'll need to add entries for them as well.
 
 ```diff
- BulbasaurCard:
- 	db TYPE_PKMN_GRASS ; type
- 	gfx BulbasaurCardGfx ; gfx
- 	tx BulbasaurName ; name
- 	db CIRCLE ; rarity
--	db EVOLUTION | NONE ; sets
-+	db GENESIS | NONE ; sets
- 	db BULBASAUR
- 	db 40 ; hp
- 	db BASIC ; stage
- 	dw NONE ; pre-evo name
+ BoosterDataJumptable:
+ 	...
+	dw BoosterPack_EnergyWaterFighting
+ 	dw BoosterPack_EnergyGrassPsychic
+ 	dw BoosterPack_RandomEnergies
++	dw BoosterPack_GenesisNeutral 
+ 	assert_table_length NUM_BOOSTERS
 ```
 
 <br/>
 
-The final data file to edit is [src/data/scenes.asm](../blob/master/src/data/scenes.asm). This is used for the small cutscene that is displayed whenever the player is given a booster pack.
-First, add another entry to `ScenePointers`.
+Next, open [src/engine/menus/give_booster_pack.asm](../blob/master/src/engine/menus/give_booster_pack.asm), and add a similar entry to `BoosterTypes`, using the same order from `BoosterDataJumpTable`.
+```diff
+ BoosterTypes:
+ 	...
+ 	db BOOSTER_COLOSSEUM  ; BOOSTER_ENERGY_WATER_FIGHTING
+ 	db BOOSTER_COLOSSEUM  ; BOOSTER_ENERGY_GRASS_PSYCHIC
+ 	db BOOSTER_COLOSSEUM  ; BOOSTER_ENERGY_RANDOM
++	db BOOSTER_GENESIS    ; BOOSTER_GENESIS_NEUTRAL
+ 	assert_table_length NUM_BOOSTERS
+```
+
+We should also put another entry at the end of `BoosterScenesAndNameTexts` in the same file. Technically, `GenesisBoosterText` doesn't yet exist, but we'll create it at the end of the next step with the other new texts. *If you're using poketcg_v2, you should replace `GenesisBoosterText` with `GenesisName`.*
+
+```diff
+ BoosterScenesAndNameTexts
+	...
+ 	db SCENE_LABORATORY_BOOSTER, SCENE_LABORATORY_BOOSTER
+ 	tx LaboratoryBoosterText
++
++	db SCENE_GENESIS_BOOSTER, SCENE_GENESIS_BOOSTER 
++	tx GenesisBoosterText
+
+ _PauseMenu_Exit:
+ 	ret
+```
+
+<br/>
+
+More data pertaining to the booster pack scenes can be found in [src/data/scenes.asm](../blob/master/src/data/scenes.asm). First, add an entry to `ScenePointers`.
 
 ```diff
 ScenePointers:
@@ -186,7 +208,7 @@ ScenePointers:
  	assert_table_length NUM_SCENES
 ```
 
-Then, define that scene at the end of the file. The palettes were simply copied from `Scene_LaboratoryBooster`; however, if you designed your own booster pack graphic during [Step 1](#1-adding-graphics-for-the-new-booster-pack), then you can change PALETTE_104 to whatever palette the new graphic uses. If it's a custom palette, you'll first need to define that somewhere and then add an entry to `Palettes` in [src/data/palette_pointers.asm](../blob/master/src/data/palette_pointers.asm).
+Then, define that scene at the end of the file. The palettes were simply copied from `Scene_LaboratoryBooster`; however, if you designed your own booster pack graphic during [Step 1](#1-creating-the-necessary-graphics-files), then you can change PALETTE_104 to whatever palette the new graphic uses. If it's a custom palette, you'll first need to define that somewhere and then add an entry to `Palettes` in [src/data/palette_pointers.asm](../blob/master/src/data/palette_pointers.asm).
 
 ```
  Scene_JapaneseTitleScreen2:
@@ -208,53 +230,22 @@ Then, define that scene at the end of the file. The palettes were simply copied 
 +
 ```
 
-
-<br/>
 <br/>
 
-
-## 3: Updating the Core Engine Files
-
-First, open [src/engine/booster_packs.asm](../blob/master/src/engine/booster_packs.asm) and scroll down to `BoosterDataJumpTable`. Add an entry for the neutral variant that we defined during the previous step. If you created additional variants, then you'll need to add entries for them as well.
+Finally, none of the previous information matters if there aren't any cards in the Genesis set. We can assign some of the cards in the game to the new booster pack by editing [src/data/cards.asm](../blob/master/src/data/cards.asm). The following example will show how to move the Bulbasaur card from the Evolution set to the Genesis set, but you can edit whichever cards you want. Just be sure to adjust the total number of cards in the set during [Step 4](#4-defining-all-of-the-new-constants) to match the number of cards that were assigned to the new booster. It's also a good idea to have at least as many cards in the set as there are in the booster pack. For this example, that means putting at least 6 Common cards, 3 Uncommon cards and 1 Rare card in the Genesis set.
 
 ```diff
- BoosterDataJumptable:
- 	...
-	dw BoosterPack_EnergyWaterFighting
- 	dw BoosterPack_EnergyGrassPsychic
- 	dw BoosterPack_RandomEnergies
-+	dw BoosterPack_GenesisNeutral 
- 	assert_table_length NUM_BOOSTERS
-```
-
-<br/>
-
-
-Next, we need to open [src/engine/menus/give_booster_pack.asm](../blob/master/src/engine/menus/give_booster_pack.asm) and add a similar entry to `BoosterTypes`, using the same order from `BoosterDataJumpTable`.
-```diff
- BoosterTypes:
- 	...
- 	db BOOSTER_COLOSSEUM  ; BOOSTER_ENERGY_WATER_FIGHTING
- 	db BOOSTER_COLOSSEUM  ; BOOSTER_ENERGY_GRASS_PSYCHIC
- 	db BOOSTER_COLOSSEUM  ; BOOSTER_ENERGY_RANDOM
-+	db BOOSTER_GENESIS    ; BOOSTER_GENESIS_NEUTRAL
- 	assert_table_length NUM_BOOSTERS
-```
-
-
-We should also put another entry at the end of `BoosterScenesAndNameTexts` in the same file. Technically, `GenesisBoosterText` doesn't yet exist, but we'll create it at the end of the next step with the other new texts. *If you're using poketcg_v2, you should replace `GenesisBoosterText` with `GenesisName`.*
-
-```diff
- BoosterScenesAndNameTexts
-	...
- 	db SCENE_LABORATORY_BOOSTER, SCENE_LABORATORY_BOOSTER
- 	tx LaboratoryBoosterText
-+
-+	db SCENE_GENESIS_BOOSTER, SCENE_GENESIS_BOOSTER 
-+	tx GenesisBoosterText
-
- _PauseMenu_Exit:
- 	ret
+ BulbasaurCard:
+ 	db TYPE_PKMN_GRASS ; type
+ 	gfx BulbasaurCardGfx ; gfx
+ 	tx BulbasaurName ; name
+ 	db CIRCLE ; rarity
+-	db EVOLUTION | NONE ; sets
++	db GENESIS | NONE ; sets
+ 	db BULBASAUR
+ 	db 40 ; hp
+ 	db BASIC ; stage
+ 	dw NONE ; pre-evo name
 ```
 
 
@@ -262,8 +253,7 @@ We should also put another entry at the end of `BoosterScenesAndNameTexts` in th
 <br/>
 
 
-
-## 4. Updating the Card Album
+## 3. Updating the Card Album
 
 It's also important that we include the new booster pack in the Card Album, which can be accessed from the PC menu. There's a lot to edit, but fortunately it's all contained inside the one file: [src/engine/menus/card_album.asm](../blob/master/src/engine/menus/card_album.asm).
 
@@ -428,7 +418,7 @@ GenesisText:
 <br/>
 
 
-## 5. Adding All of the New Constants
+## 4. Adding All of the New Constants
 
 We're not quite done. We must define all of the new constants that were referenced during the previous steps.
 
@@ -448,7 +438,7 @@ First, go to [src/constants/booster_constants.asm](../blob/master/src/constants/
  	...
 ```
 
-In the following section of the same file, you will see a list with each of the variants for every booster pack. If you recall, we only added the one "Neutral" variant earlier in the tutorial, but remember to add a constant for each of the variants that you decided to make during steps 2 and 3.
+In the following section of the same file, you will see a list with each of the variants for every booster pack. If you recall, we only added the one "Neutral" variant earlier in the tutorial, but remember to add a constant for each of the variants that you decided to make during [Step 2](#2-editing-the-remaining-data-files).
 
 ```diff
  	...
@@ -552,7 +542,7 @@ The final constants are related to the graphics that we added at the beginning o
 <br/>
 
 
-## 6. Giving the Booster Pack to the Player
+## 5. Awarding the Booster Pack to the Player
 
 The new booster pack is now in the game, but there isn't yet a way for the player to obtain it. In the original game, the primary way to acquire cards is to defeat NPC duelists, as each duelist can reward up to 3 booster packs upon defeat.
 
