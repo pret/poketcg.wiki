@@ -12,10 +12,10 @@ This tutorial will explain how to add a new booster pack to the game. This guide
 <br/>
 
 
-## 1. Adding Graphics for the New Booster Pack
+## 1. Creating the Necessary Graphics Files
 
 To start things off, go to [src/gfx/booster_packs](../blob/master/src/gfx/booster_packs). Create a copy of the `laboratory1.png` file, and name it `genesis1.png`. Then, create a copy of `laboratory2.png`, and name it `genesis2.png`. Since this is merely a tutorial, we won't be going further than that, but if you wish to design your own graphic, feel free to edit the files in your preferred image editing program (e.g. Asesprite, GIMP, Paint.NET, etc.).
-When you eventually `make` the rom file, RGBDS will detect these new .png files and convert them to .2bpp files which will later be stored within the rom.
+When you eventually build the game, RGBDS will detect these new .png files and convert them to .2bpp files, which will then be stored within the rom file.
 
 <br/>
 
@@ -24,7 +24,7 @@ The next file will be added to [src/data/maps/tiles/dimensions](../blob/master/s
 <br/>
 
 Moving on, go to [src/data/maps/tiles/cgb](../blob/master/src/data/maps/tiles/cgb), and create a copy of `laboratory.bin` with the name `genesis.bin`. Feel free to edit this and any of the other .bin files that we will be creating.
-Just like with the .2bpp files from the first instruction, RGBDS will create both `genesis.bgmap` and `genesis.bgmap.lz` when you compile the rom. You can also ignore any *.match` files; they ensure that the repository's data is identical to what exists in the original game, which is irrelevant since we're modifying the original game.
+Just like with the .2bpp files from the first instruction, RGBDS will create both `genesis.bgmap` and `genesis.bgmap.lz` when you compile the rom. You can also ignore any `*.match` files; they ensure that the repository's data is identical to what exists in the original game, which is irrelevant since we're modifying the original game.
 
 <br/>
 
@@ -179,7 +179,7 @@ Next, open [src/engine/menus/give_booster_pack.asm](../blob/master/src/engine/me
  	assert_table_length NUM_BOOSTERS
 ```
 
-We should also put another entry at the end of `BoosterScenesAndNameTexts` in the same file. Technically, `GenesisBoosterText` doesn't yet exist, but we'll create it at the end of the next step with the other new texts. *If you're using poketcg_v2, you should replace `GenesisBoosterText` with `GenesisName`.*
+We should also put another entry at the end of `BoosterScenesAndNameTexts` in the same file. Technically, `GenesisBoosterText` doesn't yet exist, but we'll create it at the end of the next step with the other new texts. *(If you're using poketcg_v2, you should replace `GenesisBoosterText` with `GenesisName`.)*
 
 ```diff
  BoosterScenesAndNameTexts
@@ -210,7 +210,7 @@ ScenePointers:
 
 Then, define that scene at the end of the file. The palettes were simply copied from `Scene_LaboratoryBooster`; however, if you designed your own booster pack graphic during [Step 1](#1-creating-the-necessary-graphics-files), then you can change PALETTE_104 to whatever palette the new graphic uses. If it's a custom palette, you'll first need to define that somewhere and then add an entry to `Palettes` in [src/data/palette_pointers.asm](../blob/master/src/data/palette_pointers.asm).
 
-```
+```diff
  Scene_JapaneseTitleScreen2:
  	dw NULL
  	dw NULL
@@ -255,7 +255,7 @@ Finally, none of the previous information matters if there aren't any cards in t
 
 ## 3. Updating the Card Album
 
-It's also important that we include the new booster pack in the Card Album, which can be accessed from the PC menu. There's a lot to edit, but fortunately it's all contained inside the one file: [src/engine/menus/card_album.asm](../blob/master/src/engine/menus/card_album.asm).
+Moving on, it's important that we include the new booster pack in the Card Album, which can be accessed from the PC menu. There's a lot to edit, but fortunately it's all contained inside the one file: [src/engine/menus/card_album.asm](../blob/master/src/engine/menus/card_album.asm).
 
 To start things off, go to `CreateCardSetListAndInitListCoords`, and add another section before the one for Laboratory.
 
@@ -309,7 +309,8 @@ Scroll down even further to `.PrintCardCount` to set up the card album header fo
 -	jr nz, .check_laboratory
 +	jr nz, .check_genesis 
  ; promotional
- 	ldtx hl, Item5PromotionalCardText
+-	ldtx hl, Item5PromotionalCardText
++	ldtx hl, Item6PromotionalCardText
  	ld e, NUM_CARDS_PROMOTIONAL - 2 ; minus the phantom cards
  	ld a, [wOwnedPhantomCardFlags]
  	bit VENUSAUR_OWNED_PHANTOM_F, a
@@ -323,7 +324,7 @@ Scroll down even further to `.PrintCardCount` to set up the card album header fo
 +.check_genesis
 +	cp CARD_SET_GENESIS
 +	jr nz, .check_laboratory
-+	ldtx hl, Item6GenesisText
++	ldtx hl, Item5GenesisText
 +	ld e, NUM_CARDS_GENESIS
 +	jr .has_card_set_count
  .check_laboratory
@@ -333,9 +334,9 @@ Scroll down even further to `.PrintCardCount` to set up the card album header fo
 ```
 
 
-When the player doesn't have any Promotional Cards, the game replaces that menu option with a series of dashes. Since the coordinates of the menu items were changed, we need to update the printing coordinates for `EmptyPromotionalCardText`. This is handled in the same function under `.draw_box` *(`.skip_clear_screen` in Pokémon TCG Neo)*, near the end of the file. *(This edit also isn't necessary in poketcg_v2.)*
+When the player doesn't have any promotional cards, the game replaces that menu option with a series of dashes. Since the coordinates of the menu items were changed, we need to update the printing coordinates for `EmptyPromotionalCardText`. This is handled in the same function under `.draw_box` *(`.skip_clear_screen` in Pokémon TCG Neo)*, near the end of the file. *(This edit also isn't necessary in poketcg_v2.)*
 
-```
+```diff
  	...
 ; still has no promotional, print empty Card Set name
  	ld a, TRUE
@@ -395,7 +396,7 @@ GenesisBoosterText:
 	done
 ```
 
-Finally, open [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.asm) and update the pointers. The final 2 lines should be inserted in the same order as the actual texts; if you edited unused texts, then replace those labels.
+Finally, open [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.asm) and update the pointers. The final 2 lines should be inserted in the same order as the actual texts; if you edited unused texts, then replace those labels rather than insert any new lines.
 
 ```diff
 -	textpointer Item5PromotionalCardText
@@ -406,7 +407,7 @@ Finally, open [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.a
 ```
 
 
-*If you're using poketcg_v2, you should replace both instances of `GenesisBoosterText` in the above examples with `GenesisName` and also create a 3rd text with the following contents. Remember to update text_offsets.asm as well.*
+*If you're using poketcg_v2, you should replace both instances of `GenesisBoosterText` in the above examples with `GenesisName` and also create a 3rd text with the following contents. Remember to update `text_offsets.asm` as well.*
 ```
 GenesisText:
 	textfw "Genesis"
@@ -418,7 +419,7 @@ GenesisText:
 <br/>
 
 
-## 4. Adding All of the New Constants
+## 4. Defining All of the New Constants
 
 We're not quite done. We must define all of the new constants that were referenced during the previous steps.
 
@@ -481,7 +482,7 @@ Next, go to [src/constants/card_data_constants.asm](../blob/master/src/constants
 <br/>
 
 
-The next constant will need to be added to [src/constants/menu_constants.asm](../blob/master/src/constants/menu_constants.asm). We'll be defining the total number of cards that the new booster pack will contain. For this example, let's assume that the new booster pack will contain only 10 cards. The absolute maximum number of cards that a booster pack can contain is defined in wram as 60 cards, but you should be able to use as many as 80 cards without running into any problems. *Note that in poketcg_v2, these constants were deleted, and the information was moved to `CardAlbum.CardSetTotals` in [src/engine/menus/card_album.asm](https://github.com/Sha0den/poketcg_v2/blob/main/src/engine/menus/card_album.asm), as it was never referenced outside of that file/function.*
+The next constant will need to be added to [src/constants/menu_constants.asm](../blob/master/src/constants/menu_constants.asm). We'll be defining the total number of cards that the new booster pack will contain. For this example, let's assume that the new booster pack will contain only 10 cards. The absolute maximum number of cards that a booster pack can contain is defined in wram as 60 cards, but you should be able to use as many as 80 cards without running into any problems. *(Note that in poketcg_v2, these constants were deleted, and the information was moved to `CardAlbum.CardSetTotals` in [src/engine/menus/card_album.asm](https://github.com/Sha0den/poketcg_v2/blob/main/src/engine/menus/card_album.asm), as it was never referenced outside of that file/function.)*
 
 ```diff
  	DEF NUM_CARDS_COLOSSEUM   EQU 56
@@ -495,14 +496,14 @@ The next constant will need to be added to [src/constants/menu_constants.asm](..
 <br/>
 
 
-Another will need to be added to [src/constants/scene_constants.asm](../blob/master/src/constants/scene_constants.asm).
+Another constant will need to be added to [src/constants/scene_constants.asm](../blob/master/src/constants/scene_constants.asm) as well.
 
 ```diff
  	...
  	const SCENE_COPYRIGHT                     ; $19
  	const SCENE_JAPANESE_TITLE_SCREEN_2_COPY  ; $1a
  	const SCENE_COLOR_PALETTE                 ; $1b
-+	const SCENE_GENESIS_BOOSTER		          ; $1c
++	const SCENE_GENESIS_BOOSTER		  ; $1c
 
  DEF NUM_SCENES EQU const_value
 ```
@@ -526,8 +527,8 @@ The final constants are related to the graphics that we added at the beginning o
 
 ...and 2 more tilesets in [src/constants/tileset_constants.asm](../blob/master/src/constants/tileset_constants.asm).
 
-```
- 	...diff
+```diff
+ 	...
  	const TILESET_JESSICA                     ; $54
  	const TILESET_STEPHANIE                   ; $55
  	const TILESET_AARON                       ; $56
