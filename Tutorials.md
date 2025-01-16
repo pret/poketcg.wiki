@@ -25,9 +25,10 @@ This is how tutorials show changes made to files:
 
 - [Card (up to 254)](Add-a-new-card)
 - [Text](Add-new-text)
+- [Booster Pack](https://github.com/pret/poketcg/wiki/Add-a-New-Booster-Pack)
+- [Button on the Pause Menu](https://github.com/pret/poketcg/wiki/Adding-a-new-button-on-the-Pause-menu)
 - [Challenge Cup prize card](Add-a-new-Challenge-Cup-prize-card)
-- [New button on the Pause Menu](https://github.com/pret/poketcg/wiki/Adding-a-new-button-on-the-Pause-menu)
-- [New Effect Functions (various)](https://github.com/pret/poketcg/wiki/New-Effect-Functions)
+- [Effect Function (various)](https://github.com/pret/poketcg/wiki/New-Effect-Functions)
 
 ## Port from Pokémon TCG 2
 
@@ -59,5 +60,5 @@ Feel free to contribute one of these!
    - impossible cards (Electrode Lv. 40 and Ditto Lv. 20);
 - Gameplay changes:
    - Only retreat once per turn;
-   - Supporter cards;
+   - Stadium/Supporter/Tool cards;
 - Improvements:
