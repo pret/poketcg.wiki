@@ -1,21 +1,145 @@
-This tutorial will explain how to add a new booster pack to the game. This guide refers to the new booster pack as Genesis, but you can use whatever name you like. Some versions of poketcg will have different function labels. While this guide will focus on the current disassembly, labels from other repositories will occasionally be noted (primarily [poketcg_v2](https://github.com/Sha0den/poketcg_v2)).
+This tutorial will explain how to add a new booster pack to the game. This guide will refer to the new booster pack as Genesis, but you can use whatever name you like. Some versions of poketcg will have different function labels. While this guide will focus on the current disassembly, labels from other repositories will occasionally be noted (primarily [poketcg_v2](https://github.com/Sha0den/poketcg_v2)).
 
 ## Contents
 
-1. [Creating the Necessary Graphics Files](#1-creating-the-necessary-graphics-files)
-2. [Editing the Remaining Data Files](#2-editing-the-remaining-data-files)
-3. [Updating the Card Album](#3-updating-the-card-album)
-4. [Defining All of the New Constants](#4-defining-all-of-the-new-constants)
+1. [Defining All of the New Constants](#1-defining-all-of-the-new-constants)
+2. [Creating the Necessary Graphics Files](#2-creating-the-necessary-graphics-files)
+3. [Editing the Remaining Data Files](#3-editing-the-remaining-data-files)
+4. [Updating the Card Album](#4-updating-the-card-album)
 5. [Awarding the Booster Pack to the Player](#5-awarding-the-booster-pack-to-the-player)
 
 
 <br/>
 
 
-## 1. Creating the Necessary Graphics Files
+## 1. Defining All of the New Constants
+
+Before we begin modifying any of the data or engine files, we should establish all of constants that will be used throughout this tutorial. A lot of important information is organized into a series of numerical IDs, and these are IDs are given labels to help us make sense of this information when we encounter it throughout the disassembly.
+
+Let's start with the obvious constants. Begin by opening [src/constants/booster_constants.asm](../blob/master/src/constants/booster_constants.asm), and add a constant for the new booster pack after the one for Laboratory:
+
+```diff
+ 	const_def
+ 	const BOOSTER_COLOSSEUM  ; $00
+ 	const BOOSTER_EVOLUTION  ; $01
+ 	const BOOSTER_MYSTERY    ; $02
+ 	const BOOSTER_LABORATORY ; $03
++	const BOOSTER_GENESIS	 ; $04
+
+ 	const_def
+ 	const BOOSTER_COLOSSEUM_NEUTRAL           ; $00
+ 	const BOOSTER_COLOSSEUM_GRASS             ; $01
+ 	...
+```
+
+In the following section of the same file, you will see a list with each of the variants for every booster pack. For the purposes of this tutorial, we'll simply add a single "Neutral" variant for the new booster pack at the end of the list, but you can create however many you feel is appropriate. Most of the other booster packs have a different version for each of the Pokémon types/Card Clubs.
+
+```diff
+ 	...
+ 	const BOOSTER_ENERGY_WATER_FIGHTING       ; $1a
+ 	const BOOSTER_ENERGY_GRASS_PSYCHIC        ; $1b
+ 	const BOOSTER_ENERGY_RANDOM               ; $1c
++	const BOOSTER_GENESIS_NEUTRAL             ; $1d
+
+ DEF NUM_BOOSTERS EQU const_value
+ DEF NO_BOOSTER EQU $ff
+```
+
+<br/>
+
+
+Next, go to [src/constants/card_data_constants.asm](../blob/master/src/constants/card_data_constants.asm), and update the set 1 constants by adding entries for the new booster pack. Make sure you put the new booster pack between CARD_SET_LABORATORY and CARD_SET_PROMOTIONAL, rather than at the end of each of the lists.
+
+```diff
+ ; card set constants (set 1)
+ 	const_def
+ 	const CARD_SET_COLOSSEUM   ; $0
+ 	const CARD_SET_EVOLUTION   ; $1
+ 	const CARD_SET_MYSTERY     ; $2
+ 	const CARD_SET_LABORATORY  ; $3
++	const CARD_SET_GENESIS	   ; $4
+ 	const CARD_SET_PROMOTIONAL ; $5
+ 	const CARD_SET_ENERGY      ; $6
+ DEF NUM_CARD_SETS EQU const_value – 1
+
+ ; CARD_DATA_SET constants (set 1)
+ 	DEF COLOSSEUM   EQU CARD_SET_COLOSSEUM   << 4
+ 	DEF EVOLUTION   EQU CARD_SET_EVOLUTION   << 4
+ 	DEF MYSTERY     EQU CARD_SET_MYSTERY     << 4
+ 	DEF LABORATORY  EQU CARD_SET_LABORATORY  << 4
++	DEF GENESIS     EQU CARD_SET_GENESIS     << 4
+ 	DEF PROMOTIONAL EQU CARD_SET_PROMOTIONAL << 4
+ 	DEF ENERGY      EQU CARD_SET_ENERGY      << 4
+```
+
+<br/>
+
+
+The next constant will need to be added to [src/constants/menu_constants.asm](../blob/master/src/constants/menu_constants.asm). We'll be defining the total number of cards that the new card set will contain. For this example, let's assume that it will contain only 10 cards, which is essentially the minimum amount since that's how many cards a booster pack contains. The absolute maximum number of cards that a card set can contain is defined in wram as 60 cards, but you should be able to use as many as 80 cards without running into any problems. *(Note that in poketcg_v2, these constants were deleted, and the information was moved to `CardAlbum.CardSetTotals` in [src/engine/menus/card_album.asm](https://github.com/Sha0den/poketcg_v2/blob/main/src/engine/menus/card_album.asm), as it was never referenced outside of that file/function.)*
+
+```diff
+ 	DEF NUM_CARDS_COLOSSEUM   EQU 56
+ 	DEF NUM_CARDS_EVOLUTION   EQU 50
+ 	DEF NUM_CARDS_MYSTERY     EQU 51
+ 	DEF NUM_CARDS_LABORATORY  EQU 51
++	DEF NUM_CARDS_GENESIS     EQU 10
+ 	DEF NUM_CARDS_PROMOTIONAL EQU 20
+```
+
+<br/>
+
+
+Another constant will need to be added to [src/constants/scene_constants.asm](../blob/master/src/constants/scene_constants.asm) as well. This is for the small cutscene that plays after the player receives a booster pack.
+
+```diff
+ 	...
+ 	const SCENE_COPYRIGHT                     ; $19
+ 	const SCENE_JAPANESE_TITLE_SCREEN_2_COPY  ; $1a
+ 	const SCENE_COLOR_PALETTE                 ; $1b
++	const SCENE_GENESIS_BOOSTER		  ; $1c
+
+ DEF NUM_SCENES EQU const_value
+```
+
+<br/>
+
+
+The final constants are related to the graphics that will be added in the following step. That includes 2 more tilemaps (DMG and CGB) in [src/constants/tilemap_constants.asm](../blob/master/src/constants/tilemap_constants.asm)...
+
+```diff
+ 	...
+ 	const TILEMAP_COPYRIGHT                        ; $66
+ 	const TILEMAP_COPYRIGHT_CGB                    ; $67
+ 	const TILEMAP_NINTENDO                         ; $68
+ 	const TILEMAP_COMPANIES                        ; $69
++	const TILEMAP_GENESIS                          ; $6a
++	const TILEMAP_GENESIS_CGB                      ; $6b
+
+ DEF NUM_TILEMAPS EQU const_value
+```
+
+...and 2 more tilesets in [src/constants/tileset_constants.asm](../blob/master/src/constants/tileset_constants.asm).
+
+```diff
+ 	...
+ 	const TILESET_JESSICA                     ; $54
+ 	const TILESET_STEPHANIE                   ; $55
+ 	const TILESET_AARON                       ; $56
++	const TILESET_GENESIS_1                   ; $57
++	const TILESET_GENESIS_2                   ; $58
+
+ DEF NUM_TILESETS EQU const_value
+```
+
+
+<br/>
+<br/>
+
+
+## 2. Creating the Necessary Graphics Files
 
 To start things off, go to [src/gfx/booster_packs](../blob/master/src/gfx/booster_packs). Create a copy of the `laboratory1.png` file, and name it `genesis1.png`. Then, create a copy of `laboratory2.png`, and name it `genesis2.png`. Since this is merely a tutorial, we won't be going further than that, but if you wish to design your own graphic, feel free to edit the files in your preferred image editing program (e.g. Asesprite, GIMP, Paint.NET, etc.).
-When you eventually build the game, RGBDS will detect these new .png files and convert them to .2bpp files, which will then be stored within the rom file.
+RGBDS won't be able to use these .png files, but when it comes time to build the game, rgbgfx will use them to generate .2bpp files, which can then be stored within the rom file.
 
 <br/>
 
@@ -23,8 +147,8 @@ The next file will be added to [src/data/maps/tiles/dimensions](../blob/master/s
 
 <br/>
 
-Moving on, go to [src/data/maps/tiles/cgb](../blob/master/src/data/maps/tiles/cgb), and create a copy of `laboratory.bin` with the name `genesis.bin`. Feel free to edit this and any of the other .bin files that we will be creating.
-Just like with the .2bpp files from the first instruction, RGBDS will create both `genesis.bgmap` and `genesis.bgmap.lz` when you compile the rom. You can also ignore any `*.match` files; they ensure that the repository's data is identical to what exists in the original game, which is irrelevant since we're modifying the original game.
+Moving on, go to [src/data/maps/tiles/cgb](../blob/master/src/data/maps/tiles/cgb), and create a copy of `laboratory.bin` with the name `genesis.bin`. Feel free to edit it and the .bin file from the next instruction using [Tilemap Studio](https://github.com/Rangi42/tilemap-studio).
+Just like with the .2bpp files from the first instruction, both the `genesis.bgmap` and the `genesis.bgmap.lz` files will be generated upon compiling the rom. You can also ignore any `*.match` files; they ensure that the repository's data is identical to what exists in the original game, which is irrelevant since we're modifying the original game.
 
 <br/>
 
@@ -32,8 +156,9 @@ If your game still supports the original Game Boy (DMG), then you'll also need t
 
 <br/>
 
-And if your game still supports the Super Game Boy, then you'll need to create one last binary file with the relevant palette information in [src/data/sgb_data](../blob/master/src/data/sgb_data), so copy `laboratory_booster_pals.bin` and name the new file `genesis_booster_pals.bin`.
-We now need to add a few lines to [src/engine/sgb.asm](../blob/master/src/engine/sgb.asm) so that the corresponding .lz file will be included when we build the rom.
+And if your game still supports the Super Game Boy, then you'll need to create one last binary file with the relevant palette information in [src/data/sgb_data](../blob/master/src/data/sgb_data), so copy `laboratory_booster_pals.bin` and name the new file `genesis_booster_pals.bin`. You can edit this file as well, but I don't know of any specific program that will make the process easier.
+
+Now, we'll need to add a few lines to [src/engine/sgb.asm](../blob/master/src/engine/sgb.asm) so that the corresponding .lz file will be included when we build the rom.
 
 ```diff
  SGBData_LaboratoryBooster:
@@ -49,7 +174,7 @@ We now need to add a few lines to [src/engine/sgb.asm](../blob/master/src/engine
 
 <br/>
 
-Let's do the same with the rest of the files that we just added to the repository. Open [src/gfx.asm](../blob/master/src/gfx.asm) and add the following to any SECTION that has the requisite space.
+Let's do the same with the rest of the files that we just added to the repository. Open [src/gfx.asm](../blob/master/src/gfx.asm) and add the following to any SECTION that has the requisite space. If none exist, you'll need to add a new SECTION (e.g. Gfx 13) and then assign it to a rom bank in [src/layout.link](../blob/master/src/layout.link).
 
 ```
 Genesis1Gfx::
@@ -107,7 +232,7 @@ And then, add the corresponding entries to `Tilesets` in [src/engine/gfx/tileset
 <br/>
 
 
-## 2: Editing the Remaining Data Files
+## 3: Editing the Remaining Data Files
 
 The main booster pack data can be found at [src/data/booster_packs.asm](../blob/master/src/data/booster_packs.asm).
 First, we need to define the rarity distribution, located at the top of the file. As always, you can adjust these ratios however you wish, but for this tutorial, we'll simply copy the distribution used for Laboratory, namely 0 Energy cards, 6 Common cards, 3 Uncommon cards and 1 Rare card.
@@ -125,7 +250,7 @@ BoosterSetRarityAmountsTable:
 ```
 
 
-The rest of the file is comprised of specialized variants for each of the booster packs, each with its own card type ratios. For the purposes of this tutorial, we'll simply add a single "Neutral" variant for the new booster pack, but you can create however many you feel is appropriate. Most of the other booster packs have a different version for each of the Pokémon types/Card Clubs.
+The rest of the file is comprised of specialized variants for each of the booster packs, each with its own card type ratios. If you recall, we only decided to add the one "Neutral" variant for this tutorial, but remember to define any other variants that were assigned constants during [Step 1](#1-defining-all-of-the-new-constants).
 You can insert the new booster variant(s) anywhere in [src/data/booster_packs.asm](../blob/master/src/data/booster_packs.asm), but we'll just place this one at the end of the file.
 
 ```diff
@@ -179,7 +304,7 @@ Next, open [src/engine/menus/give_booster_pack.asm](../blob/master/src/engine/me
  	assert_table_length NUM_BOOSTERS
 ```
 
-We should also put another entry at the end of `BoosterScenesAndNameTexts` in the same file. Technically, `GenesisBoosterText` doesn't yet exist, but we'll create it at the end of the next step with the other new texts. *(If you're using poketcg_v2, you should replace `GenesisBoosterText` with `GenesisName`.)*
+We should also put another entry at the end of `BoosterScenesAndNameTexts` in the same file. *(If you're using poketcg_v2, you should replace `GenesisBoosterText` with `GenesisName`.)*
 
 ```diff
  BoosterScenesAndNameTexts
@@ -196,6 +321,18 @@ We should also put another entry at the end of `BoosterScenesAndNameTexts` in th
 
 <br/>
 
+We'll have to make a quick detour before we resume editing the rest of the data files since `GenesisBoosterText` doesn't yet exist. All of the game's text is located in [src/text](../blob/master/src/text). You can either replace an unused text or add it to any of the text files that isn't full.
+You may want to look at the [Add New Text](Add-new-text) tutorial if you're still unfamiliar with the process. *(If you're using poketcg_v2, make sure to again replace all instances of `GenesisBoosterText` with `GenesisName`.)*
+
+```
+GenesisBoosterText:
+	text "Genesis"
+	done
+```
+
+
+<br/>
+
 More data pertaining to the booster pack scenes can be found in [src/data/scenes.asm](../blob/master/src/data/scenes.asm). First, add an entry to `ScenePointers`.
 
 ```diff
@@ -208,7 +345,7 @@ ScenePointers:
  	assert_table_length NUM_SCENES
 ```
 
-Then, define that scene at the end of the file. The palettes were simply copied from `Scene_LaboratoryBooster`; however, if you designed your own booster pack graphic during [Step 1](#1-creating-the-necessary-graphics-files), then you can change PALETTE_104 to whatever palette the new graphic uses. If it's a custom palette, you'll first need to define that somewhere and then add an entry to `Palettes` in [src/data/palette_pointers.asm](../blob/master/src/data/palette_pointers.asm).
+Then, define that scene at the end of the file. The palettes were simply copied from `Scene_LaboratoryBooster`; however, if you designed your own booster pack graphic during [Step 2](#2-creating-the-necessary-graphics-files), then you can change PALETTE_104 to whatever palette the new graphic uses. If it's a custom palette, you'll first need to define that somewhere and then add an entry to `Palettes` in [src/data/palette_pointers.asm](../blob/master/src/data/palette_pointers.asm).
 
 ```diff
  Scene_JapaneseTitleScreen2:
@@ -232,7 +369,7 @@ Then, define that scene at the end of the file. The palettes were simply copied 
 
 <br/>
 
-Finally, none of the previous information matters if there aren't any cards in the Genesis set. We can assign some of the cards in the game to the new booster pack by editing [src/data/cards.asm](../blob/master/src/data/cards.asm). The following example will show how to move the Bulbasaur card from the Evolution set to the Genesis set, but you can edit whichever cards you want. Just be sure to adjust the total number of cards in the set during [Step 4](#4-defining-all-of-the-new-constants) to match the number of cards that were assigned to the new booster. It's also a good idea to have at least as many cards in the set as there are in the booster pack. For this example, that means putting at least 6 Common cards, 3 Uncommon cards and 1 Rare card in the Genesis set.
+Finally, none of the previous information matters if there aren't any cards in the Genesis set. We can assign some of the cards in the game to the new booster pack by editing [src/data/cards.asm](../blob/master/src/data/cards.asm). The following example will show how to move the Bulbasaur card from the Evolution set to the Genesis set, but you can edit whichever cards you want. Just be sure that the number of cards assign to your new booster pack matches the set total that was recorded during [Step 1](#1-defining-all-of-the-new-constants), and you should also note that it's a good idea to have at least as many cards in the set as there are in the booster pack. For this tutorial, that means that we need to assign 10 cards to the new Genesis set: 6 Commons, 3 Uncommons and 1 Rare.
 
 ```diff
  BulbasaurCard:
@@ -253,7 +390,7 @@ Finally, none of the previous information matters if there aren't any cards in t
 <br/>
 
 
-## 3. Updating the Card Album
+## 4. Updating the Card Album
 
 Moving on, it's important that we include the new booster pack in the Card Album, which can be accessed from the PC menu. There's a lot to edit, but fortunately it's all contained inside the one file: [src/engine/menus/card_album.asm](../blob/master/src/engine/menus/card_album.asm).
 
@@ -298,7 +435,7 @@ Still in the same file, find the `CardAlbum` function and scroll down to `.Boost
 ```
 
 
-Scroll down even further to `.PrintCardCount` to set up the card album header for the new booster. *(This edit isn't necessary in poketcg_v2.)*
+Scroll down even further to `.PrintCardCount` to set up the card album header for the new booster. *(This edit isn't necessary in poketcg_v2.*
  
 ```diff
 .PrintCardCount
@@ -334,7 +471,7 @@ Scroll down even further to `.PrintCardCount` to set up the card album header fo
 ```
 
 
-When the player doesn't have any promotional cards, the game replaces that menu option with a series of dashes. Since the coordinates of the menu items were changed, we need to update the printing coordinates for `EmptyPromotionalCardText`. This is handled in the same function under `.draw_box` *(`.skip_clear_screen` in Pokémon TCG Neo)*, near the end of the file. *(This edit also isn't necessary in poketcg_v2.)*
+When the player doesn't have any promotional cards, the game replaces that menu option with a series of dashes. Since the coordinates of the menu items were changed, we need to update the printing coordinates for `EmptyPromotionalCardText`. This is handled in the same function under `.draw_box` *(`.skip_clear_screen` in Pokémon TCG Neo)*, near the end of the file. *(This edit also isn't necessary in poketcg_v2; although, there are a couple of other changes that will need to be made. You should add another entry under `.CardSetTotals` between the ones for CARD_SET_LABORATORY and CARD_SET_PROMOTIONAL (assuming you didn't already do so during [Step 1](#1-defining-all-of-the-new-constants)). You should also add another entry under `.SetNames` for `GenesisName`, this time between `LaboratoryName` and `PromotionalName`.*
 
 ```diff
  	...
@@ -372,8 +509,7 @@ The last thing to edit in [src/engine/menus/card_album.asm](../blob/master/src/e
 <br/>
 
 
-Before we move on to the next step, we'll need to edit some of the game's text data to comply with our recent changes. All of the text files are stored in [src/text](../blob/master/src/text).
-First, we'll open [src/text/text2.asm](../blob/master/src/text/text2.asm), and update `Item5PromotionalCardText`.
+Before we move on to the next step, we'll need to edit some of the game's text data to comply with our recent changes. First, we'll open [src/text/text2.asm](../blob/master/src/text/text2.asm), and update `Item5PromotionalCardText`.
 
 ```diff
 -Item5PromotionalCardText:
@@ -383,161 +519,28 @@ First, we'll open [src/text/text2.asm](../blob/master/src/text/text2.asm), and u
 	done
 ```
 
-Add the following 2 texts to any of the text files. You can either replace an unused text or add it to any of the files with extra space.
-([check here](Add-new-text) for a tutorial on adding new texts).
+You'll also need to open [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.asm) and rename the label for its pointer.
+
+```diff
+-	textpointer Item5PromotionalCardText
++	textpointer Item6PromotionalCardText
+```
+
+Plus, we referenced another text that doesn't yet exist. Again, you can either replace an unused text or add it to any of the text files that isn't full, and you can reference the [Add New Text](Add-new-text) tutorial if you're still unfamiliar with the process.
 
 ```
 Item5GenesisText:
 	text "5. Genesis"
 	done
-
-GenesisBoosterText:
-	text "Genesis"
-	done
 ```
 
-Finally, open [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.asm) and update the pointers. The final 2 lines should be inserted in the same order as the actual texts; if you edited unused texts, then replace those labels rather than insert any new lines.
+*If you're using poketcg_v2, then you'll have to define `GenesisText` from `BoosterNamesTextIDTable` too. It's identical to `GenesisBoosterText`/`GenesisName`, except that its contents are printed using fullwidth text (8x8 pixel characters) instead of halfwidth text (4x8 pixel characters).*
 
-```diff
--	textpointer Item5PromotionalCardText
-+	textpointer Item6PromotionalCardText
- 	...
-+	textpointer Item5GenesisText
-+	textpointer GenesisBoosterText
-```
-
-
-*If you're using poketcg_v2, you should replace both instances of `GenesisBoosterText` in the above examples with `GenesisName` and also create a 3rd text with the following contents. Remember to update `text_offsets.asm` as well.*
 ```
 GenesisText:
 	textfw "Genesis"
 	done
 ```
-
-
-<br/>
-<br/>
-
-
-## 4. Defining All of the New Constants
-
-We're not quite done. We must define all of the new constants that were referenced during the previous steps.
-
-First, go to [src/constants/booster_constants.asm](../blob/master/src/constants/booster_constants.asm), and add a constant for the new pack after the one for Laboratory:
-
-```diff
- 	const_def
- 	const BOOSTER_COLOSSEUM  ; $00
- 	const BOOSTER_EVOLUTION  ; $01
- 	const BOOSTER_MYSTERY    ; $02
- 	const BOOSTER_LABORATORY ; $03
-+	const BOOSTER_GENESIS	 ; $04
-
- 	const_def
- 	const BOOSTER_COLOSSEUM_NEUTRAL           ; $00
- 	const BOOSTER_COLOSSEUM_GRASS             ; $01
- 	...
-```
-
-In the following section of the same file, you will see a list with each of the variants for every booster pack. If you recall, we only added the one "Neutral" variant earlier in the tutorial, but remember to add a constant for each of the variants that you decided to make during [Step 2](#2-editing-the-remaining-data-files).
-
-```diff
- 	...
- 	const BOOSTER_ENERGY_WATER_FIGHTING       ; $1a
- 	const BOOSTER_ENERGY_GRASS_PSYCHIC        ; $1b
- 	const BOOSTER_ENERGY_RANDOM               ; $1c
-+	const BOOSTER_GENESIS_NEUTRAL             ; $1d
-
- DEF NUM_BOOSTERS EQU const_value
- DEF NO_BOOSTER EQU $ff
-```
-
-<br/>
-
-
-Next, go to [src/constants/card_data_constants.asm](../blob/master/src/constants/card_data_constants.asm), and update the set 1 constants by adding entries for the new booster pack. Make sure you put the new booster pack between CARD_SET_LABORATORY and CARD_SET_PROMOTIONAL, rather than at the end of each of the lists.
-
-```diff
- ; card set constants (set 1)
- 	const_def
- 	const CARD_SET_COLOSSEUM   ; $0
- 	const CARD_SET_EVOLUTION   ; $1
- 	const CARD_SET_MYSTERY     ; $2
- 	const CARD_SET_LABORATORY  ; $3
-+	const CARD_SET_GENESIS	   ; $4
- 	const CARD_SET_PROMOTIONAL ; $5
- 	const CARD_SET_ENERGY      ; $6
- DEF NUM_CARD_SETS EQU const_value – 1
-
- ; CARD_DATA_SET constants (set 1)
- 	DEF COLOSSEUM   EQU CARD_SET_COLOSSEUM   << 4
- 	DEF EVOLUTION   EQU CARD_SET_EVOLUTION   << 4
- 	DEF MYSTERY     EQU CARD_SET_MYSTERY     << 4
- 	DEF LABORATORY  EQU CARD_SET_LABORATORY  << 4
-+	DEF GENESIS     EQU CARD_SET_GENESIS     << 4
- 	DEF PROMOTIONAL EQU CARD_SET_PROMOTIONAL << 4
- 	DEF ENERGY      EQU CARD_SET_ENERGY      << 4
-```
-
-<br/>
-
-
-The next constant will need to be added to [src/constants/menu_constants.asm](../blob/master/src/constants/menu_constants.asm). We'll be defining the total number of cards that the new booster pack will contain. For this example, let's assume that the new booster pack will contain only 10 cards. The absolute maximum number of cards that a booster pack can contain is defined in wram as 60 cards, but you should be able to use as many as 80 cards without running into any problems. *(Note that in poketcg_v2, these constants were deleted, and the information was moved to `CardAlbum.CardSetTotals` in [src/engine/menus/card_album.asm](https://github.com/Sha0den/poketcg_v2/blob/main/src/engine/menus/card_album.asm), as it was never referenced outside of that file/function.)*
-
-```diff
- 	DEF NUM_CARDS_COLOSSEUM   EQU 56
- 	DEF NUM_CARDS_EVOLUTION   EQU 50
- 	DEF NUM_CARDS_MYSTERY     EQU 51
- 	DEF NUM_CARDS_LABORATORY  EQU 51
-+	DEF NUM_CARDS_GENESIS     EQU 10
- 	DEF NUM_CARDS_PROMOTIONAL EQU 20
-```
-
-<br/>
-
-
-Another constant will need to be added to [src/constants/scene_constants.asm](../blob/master/src/constants/scene_constants.asm) as well.
-
-```diff
- 	...
- 	const SCENE_COPYRIGHT                     ; $19
- 	const SCENE_JAPANESE_TITLE_SCREEN_2_COPY  ; $1a
- 	const SCENE_COLOR_PALETTE                 ; $1b
-+	const SCENE_GENESIS_BOOSTER		  ; $1c
-
- DEF NUM_SCENES EQU const_value
-```
-
-<br/>
-
-
-The final constants are related to the graphics that we added at the beginning of the tutorial. That includes 2 more tilemaps in [src/constants/tilemap_constants.asm](../blob/master/src/constants/tilemap_constants.asm)...
-
-```diff
- 	...
- 	const TILEMAP_COPYRIGHT                        ; $66
- 	const TILEMAP_COPYRIGHT_CGB                    ; $67
- 	const TILEMAP_NINTENDO                         ; $68
- 	const TILEMAP_COMPANIES                        ; $69
-+	const TILEMAP_GENESIS                          ; $6a
-+	const TILEMAP_GENESIS_CGB                      ; $6b
-
- DEF NUM_TILEMAPS EQU const_value
-```
-
-...and 2 more tilesets in [src/constants/tileset_constants.asm](../blob/master/src/constants/tileset_constants.asm).
-
-```diff
- 	...
- 	const TILESET_JESSICA                     ; $54
- 	const TILESET_STEPHANIE                   ; $55
- 	const TILESET_AARON                       ; $56
-+	const TILESET_GENESIS_1                   ; $57
-+	const TILESET_GENESIS_2                   ; $58
-
- DEF NUM_TILESETS EQU const_value
-```
-
 
 <br/>
 <br/>
