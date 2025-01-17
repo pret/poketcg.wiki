@@ -14,7 +14,7 @@ This tutorial will explain how to add a new booster pack to the game. This guide
 
 ## 1. Defining All of the New Constants
 
-Before we begin modifying any of the data or engine files, we should establish all of constants that will be used throughout this tutorial. A lot of important information is organized into a series of numerical IDs, and these are IDs are given labels to help us make sense of this information when we encounter it throughout the disassembly.
+Before we begin modifying any of the data or engine files, we should establish all of the constants that will be used throughout this tutorial. A lot of important information is organized into a series of numerical IDs, and these IDs are given labels to help us make sense of this information when we encounter them throughout the disassembly.
 
 Let's start with the obvious constants. Begin by opening [src/constants/booster_constants.asm](../blob/master/src/constants/booster_constants.asm), and add a constant for the new booster pack after the one for Laboratory:
 
@@ -32,7 +32,7 @@ Let's start with the obvious constants. Begin by opening [src/constants/booster_
  	...
 ```
 
-In the following section of the same file, you will see a list with each of the variants for every booster pack. For the purposes of this tutorial, we'll simply add a single "Neutral" variant for the new booster pack at the end of the list, but you can create however many you feel is appropriate. Most of the other booster packs have a different version for each of the Pokémon types/Card Clubs.
+In the following section of the same file, you will see a list with each of the variants for every booster pack. For the purposes of this tutorial, we'll just add a single "Neutral" variant for the new booster pack at the end of the list, but you can create however many you feel is appropriate. Most of the other booster packs have a different version for each of the Pokémon types/Card Clubs.
 
 ```diff
  	...
@@ -138,7 +138,7 @@ The final constants are related to the graphics that will be added in the follow
 
 ## 2. Creating the Necessary Graphics Files
 
-To start things off, go to [src/gfx/booster_packs](../blob/master/src/gfx/booster_packs). Create a copy of the `laboratory1.png` file, and name it `genesis1.png`. Then, create a copy of `laboratory2.png`, and name it `genesis2.png`. Since this is merely a tutorial, we won't be going further than that, but if you wish to design your own graphic, feel free to edit the files in your preferred image editing program (e.g. Asesprite, GIMP, Paint.NET, etc.).
+To start things off, go to [src/gfx/booster_packs](../blob/master/src/gfx/booster_packs). Create a copy of the `laboratory1.png` file, and name it `genesis1.png`. Then, create a copy of `laboratory2.png`, and name it `genesis2.png`. Since this is merely a tutorial, we won't be going further than that, but if you wish to design your own graphic, feel free to edit the files in your preferred image editing program *(e.g. Asesprite, GIMP, Paint.NET, etc.)*.
 RGBDS won't be able to use these .png files, but when it comes time to build the game, rgbgfx will use them to generate .2bpp files, which can then be stored within the rom file.
 
 <br/>
@@ -148,7 +148,7 @@ The next file will be added to [src/data/maps/tiles/dimensions](../blob/master/s
 <br/>
 
 Moving on, go to [src/data/maps/tiles/cgb](../blob/master/src/data/maps/tiles/cgb), and create a copy of `laboratory.bin` with the name `genesis.bin`. Feel free to edit it and the .bin file from the next instruction using [Tilemap Studio](https://github.com/Rangi42/tilemap-studio).
-Just like with the .2bpp files from the first instruction, both the `genesis.bgmap` and the `genesis.bgmap.lz` files will be generated upon compiling the rom. You can also ignore any `*.match` files; they ensure that the repository's data is identical to what exists in the original game, which is irrelevant since we're modifying the original game.
+Just like with the .2bpp files from the first instruction, both `genesis.bgmap` and `genesis.bgmap.lz` will be generated upon compiling the rom. You can also ignore any `*.match` files; they ensure that the repository's data is identical to what exists in the original game, which is irrelevant since we're modifying the original game.
 
 <br/>
 
@@ -174,7 +174,7 @@ Now, we'll need to add a few lines to [src/engine/sgb.asm](../blob/master/src/en
 
 <br/>
 
-Let's do the same with the rest of the files that we just added to the repository. Open [src/gfx.asm](../blob/master/src/gfx.asm) and add the following to any SECTION that has the requisite space. If none exist, you'll need to add a new SECTION (e.g. Gfx 13) and then assign it to a rom bank in [src/layout.link](../blob/master/src/layout.link).
+Let's do the same with the rest of the files that we just added to the repository. Open [src/gfx.asm](../blob/master/src/gfx.asm) and add the following to any SECTION that has the requisite space. If none exist, you'll need to add a new SECTION *(e.g. Gfx 13)* and then assign it to a rom bank in [src/layout.link](../blob/master/src/layout.link).
 
 ```
 Genesis1Gfx::
@@ -234,7 +234,7 @@ And then, add the corresponding entries to `Tilesets` in [src/engine/gfx/tileset
 
 ## 3: Editing the Remaining Data Files
 
-The main booster pack data can be found at [src/data/booster_packs.asm](../blob/master/src/data/booster_packs.asm).
+Unsurprisingly, the main booster pack data can be found at [src/data/booster_packs.asm](../blob/master/src/data/booster_packs.asm).
 First, we need to define the rarity distribution, located at the top of the file. As always, you can adjust these ratios however you wish, but for this tutorial, we'll simply copy the distribution used for Laboratory, namely 0 Energy cards, 6 Common cards, 3 Uncommon cards and 1 Rare card.
 
 ```diff
@@ -369,7 +369,7 @@ Then, define that scene at the end of the file. The palettes were simply copied 
 
 <br/>
 
-Finally, none of the previous information matters if there aren't any cards in the Genesis set. We can assign some of the cards in the game to the new booster pack by editing [src/data/cards.asm](../blob/master/src/data/cards.asm). The following example will show how to move the Bulbasaur card from the Evolution set to the Genesis set, but you can edit whichever cards you want. Just be sure that the number of cards assign to your new booster pack matches the set total that was recorded during [Step 1](#1-defining-all-of-the-new-constants), and you should also note that it's a good idea to have at least as many cards in the set as there are in the booster pack. For this tutorial, that means that we need to assign 10 cards to the new Genesis set: 6 Commons, 3 Uncommons and 1 Rare.
+Finally, none of the previous information matters if there aren't any cards in the Genesis set. We can assign some of the cards in the game to the new booster pack by editing [src/data/cards.asm](../blob/master/src/data/cards.asm). The following example will show how to move the Bulbasaur card from the Evolution set to the Genesis set, but you can edit whichever cards you want. Just be sure that the number of cards assigned to your new booster pack matches the set total that was recorded during [Step 1](#1-defining-all-of-the-new-constants), and you should also note that it's a good idea to have at least as many cards in the set as there are in a booster pack. For this tutorial, that means that we need to assign 10 cards to the new Genesis set: 6 Commons, 3 Uncommons and 1 Rare.
 
 ```diff
  BulbasaurCard:
