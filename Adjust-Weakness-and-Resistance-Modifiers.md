@@ -39,6 +39,7 @@ ApplyDamageModifiers_DamageToTarget::
  	add hl, de
  	ld e, l
  	ld d, h
+ 	...
 ```
 
 Then, scroll down, and apply those changes to `ApplyDamageModifiers_DamageToSelf`.
@@ -46,7 +47,6 @@ Then, scroll down, and apply those changes to `ApplyDamageModifiers_DamageToSelf
 ```diff
  ApplyDamageModifiers_DamageToSelf::
  	...
- 	call GetArenaCardWeakness
  	and b
  	jr z, .not_weak
 -	sla e
@@ -66,6 +66,7 @@ Then, scroll down, and apply those changes to `ApplyDamageModifiers_DamageToSelf
  	add hl, de
  	ld e, l
  	ld d, h
+ 	...
 ```
 
 
@@ -103,6 +104,7 @@ Begin by opening [src/engine/duel/ai/damage_calculation.asm](../blob/master/src/
  	add hl, de
  	ld e, l
  	ld d, h
+ 	...
 ```
 
 Then, scroll down to `CalculateDamage_FromDefendingPokemon` and repeat.
@@ -129,6 +131,7 @@ Then, scroll down to `CalculateDamage_FromDefendingPokemon` and repeat.
  	add hl, de
  	ld e, l
  	ld d, h
+ 	...
 ```
 
 
@@ -164,6 +167,7 @@ While there isn't a dedicated AI function for estimating recoil damage being don
 +	sub 20
  	jr c, .no_carry
  	ld d, a
+ 	...
 ```
 
 <br/>
