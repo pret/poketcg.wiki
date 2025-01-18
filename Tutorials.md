@@ -38,6 +38,7 @@ This is how tutorials show changes made to files:
 
 - [Update confusion mechanic](Update-the-confusion-mechanic)
 - [Don't allow first turn attacks](Don't-allow-first-turn-attacks)
+- [Adjust Weakness and Resistance Modifiers](Adjust-Weakness-and-Resistance-Modifiers)
 
 ## Improvements
 
