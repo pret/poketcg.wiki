@@ -165,3 +165,7 @@ While there isn't a dedicated AI function for estimating recoil damage being don
  	jr c, .no_carry
  	ld d, a
 ```
+
+<br/>
+
+That completes all of the changes that will need to be made to the game's engine, but you might also want to search the game's text files *(found in [src/text](../blob/master/src/text))* for "Weakness" and/or "Resistance" and update any references to the old modifiers.
