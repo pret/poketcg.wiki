@@ -3,7 +3,7 @@ This folder contains a repository for new effects that can be programmed into th
 # Effects
 
 ### [Attack Damage Based on the Total Amount of Energy In Play](https://github.com/pret/poketcg/wiki/Attack-Damage-Based-on-the-Total-Amount-of-Energy-In-Play)
-_- An attack effect that does damage based on the total amount of Energy attached to all Pokémon (both yours and your opponent's)._
+_- An attack effect that does damage based on the total amount of Energy attached to all Pokémon in play._
 
 ### [Choices Within Attacks](https://github.com/pret/poketcg/wiki/Choices-Within-Attacks)
 _- Allows the player to pick a choice as an attack is being made._
