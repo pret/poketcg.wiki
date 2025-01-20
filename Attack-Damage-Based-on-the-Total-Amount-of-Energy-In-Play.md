@@ -11,12 +11,12 @@ The effect commands for both of these attacks are rather simple, with one effect
 Now, open [src/engine/duel/effect_commands.asm](../blob/master/src/engine/duel/effect_commands.asm), and add either or both of the following commands, depending on which attack(s) you are adding to the game. You can name the effect command(s) whatever you wish, but make sure that you copy the correct label when you finally assign 1 of the attacks to a Pokémon in [src/data/cards.asm](../blob/master/src/data/cards.asm).
 
 ```
-Damage10xForEachEnergyInYourPlayArea:
+Damage10xEachEnergyInYourPlayArea:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, AllEnergyInYourPlayArea_10xDamageEffect
 	dbw EFFECTCMDTYPE_AI, AllEnergyInYourPlayArea_10xDamageEffect
 	db  $00
 
-Damage10xForEachEnergyInBothPlayAreas:
+Damage10xEachEnergyInBothPlayAreas:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, AllEnergyInBothPlayAreas_10xDamageEffect
 	dbw EFFECTCMDTYPE_AI, AllEnergyInBothPlayAreas_10xDamageEffect
 	db  $00
