@@ -45,7 +45,7 @@ This is how tutorials show changes made to files:
 - [Make AI be able to use attacks with any energy color combinations](Make-AI-be-able-to-use-attacks-with-any-energy-color-combination)
 - [Save space and improve performance with RST vectors](Save-space-and-improve-performance-with-RST-vectors)
 - [Remove AI artificial delay](Remove-AI-artificial-delay)
-- [Allow the player to forfeit a duel](Adding-a-Forfeit-Option-in-the-duels)
+- [Add a duel shortcut for conceding a match](Adding-a-Forfeit-Option-in-the-duels)
 
 ## To do
 
