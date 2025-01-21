@@ -1,74 +1,69 @@
-Hello! In this tutorial we are going to Add a Forfeit option in the duels!
+Hello! In this tutorial, we are going to add a way for the player to forfeit a duel. If given the option, some players might prefer to give up rather than continue to spend their time participating in a duel that isn't possible to win. Ideally, this option would appear directly in one of the menus, but since menu space is already a little tight, this tutorial will show you how to set up another duel shortcut.
 
-## **Contents**
 
-1. [Adding a new text](#1-adding-a-new-text)
-2. [Adding the option code](#2-adding-the-option-code)
-3. [Adding a the forfeit code](#3-adding-a-the-forfeit-code)
+<br/>
 
-## **1. Adding a new text**
 
-First we will add a new text, please check the ["**Add new text**"](https://github.com/pret/poketcg/wiki/Add-new-text) tutorial.
+We'll begin by opening [src/engine/duel/core.asm](../blob/master/src/engine/duel/core.asm), which contains most of the code relating to the duel engine. Scroll down to the `PrintDuelMenuAndHandleInput` function, and add another conditional jump for the **SELECT** button at the end of the .handle_input subroutine *([line **329**](../blob/master/src/engine/duel/core.asm#L329) in the base disassembly.)* Since nearly all of the button combinations involving the **B** button are currently assigned to other shortcuts, we're forced to use **B + SELECT** for our concede option.
+
 ```diff
-+ ForfeitText:
-+	text "Do you Want to Forfeit the Duel?"
-+	line "            No      Yes"
-+	done
-```
-This will be our way of ensuring that the player **really** wants to forfeit the duel or not.
-
-## **2. Adding the option code**
-
-Now we are going to add this code in Effect Functions, please check the [**"Choices Within Attacks**"](https://github.com/pret/poketcg/wiki/Choices-Within-Attacks) tutorial.
-```diff
-+PlayerForfeitEffect:
-+	bank1call DrawDuelMainScene ; draws a screen for the player to select from
-+	ldtx hl, ForfeitText ; loads the text we made in step 1
-+	call TwoItemHorizontalMenu ; defines that this text contains 2 menu items (no/yes)
-+	ldh a, [hKeysHeld] ; loads the player's input
-+	and B_BUTTON
-+	jp nz, PlayerYesNoEffect ; this forces the player to select either "Yes" or "No", can't exit
-+	ldh a, [hCurMenuItem] ; stores the result in a
-+	ldh [hTemp_ffa0], a ; loads what the player selected into hTemp_ffa0
-+	ret
-```
-What this would do is **ask** the Player using the text we added, depending on the response (Yes or no), x or y will happen which we would define in the next step.
-
-## **3. Adding a the forfeit code**
-Now we will add the actual effect. Go to the file in [src/engine/duel/core.asm](https://github.com/pret/poketcg/blob/master/src/engine/duel/core.asm) and in line [**328**](https://github.com/pret/poketcg/blob/27f3896ae24dc7aef2b0096d8cbee1916090971f/src/engine/duel/core.asm#L328) we would add this:
-```diff
-	bit START_F, a
-	jp nz, DuelMenuShortcut_OpponentActivePokemon
+ 	...
+ 	bit D_RIGHT_F, a
+ 	jr nz, DuelMenuShortcut_OpponentDiscardPile
+ 	bit START_F, a
+ 	jp nz, DuelMenuShortcut_OpponentActivePokemon
 +	bit SELECT_F, a
-+	jp nz, HandleBetweenTurnKnockOuts.set_player_forfeit
++	jp nz, DuelMenuShortcut_ConcedeDuel
 
-.b_not_held
-	ldh a, [hKeysPressed]
-	and START
+ .b_not_held
+ 	ldh a, [hKeysPressed]
+ 	and START
+ 	...
 ```
-Now if we read a little of the current function we will see that it would jump to another one depending on which **combination** of buttons are pressed, in this case it is **HOLD_B+SELECT**, which would jump directly to our own custom code right after line [**7320**](https://github.com/pret/poketcg/blob/27f3896ae24dc7aef2b0096d8cbee1916090971f/src/engine/duel/core.asm#L7320), under .set_duel_finished:
+
+
+<br/>
+
+
+Now, we'll need to define the `DuelMenuShortcut_ConcedeDuel` function somewhere in [src/engine/duel/core.asm](../blob/master/src/engine/duel/core.asm). For this tutorial, we'll place the new function after `DuelMenuShortcut_PlayerDiscardPile`. This new code will be accessed whenever the Player holds down the **B** button and then presses the **SELECT** button. It will then ask the player whether they want to concede. If "No" is selected, then the main duel menu *(Hand, Check, Retreat, etc.)* will return and the duel will continue, but if "Yes" is selected, then the `TURN_PLAYER_LOST` constant will be loaded into wDuelFinished, a wram address that's used to assess the outcome of the duel during `MainDuelLoop`. This will cause the duel to end with the opponent declared the winner.
 
 ```diff
-.asm_6ec4
-	ld e, a
-	ld d, $00
-	ld hl, .Data_6ed2
-	add hl, de
-	ld a, [hl]
-.set_duel_finished
-	ld [wDuelFinished], a
-	scf
-	jr .asm_6eb2
-+.set_player_forfeit
-+	farcall PlayerForfeitEffect
-+	ldh a, [hTemp_ffa0]
-+	or a
-+	jp z, DuelMainInterface
+ DuelMenuShortcut_PlayerDiscardPile:
+ 	call OpenTurnHolderDiscardPileScreen
+ 	jp c, PrintDuelMenuAndHandleInput
+ 	jp DuelMainInterface
++
++; triggered by pressing B + SELECT in the duel menu
++DuelMenuShortcut_ConcedeDuel:
++	ldtx hl, WouldYouLikeToConcedeText
++	call YesOrNoMenuWithText
++	jp c, PrintDuelMenuAndHandleInput ; return to main duel menu if "No" was selected
++	; Player chose to concede
 +	ld a, TURN_PLAYER_LOST
 +	ld [wDuelFinished], a
-+	scf
-+	jr .asm_6eb2
++	ret
+
+; draw the non-turn holder's play area screen
+OpenNonTurnHolderPlayAreaScreen:
+	call SwapTurn
+	call OpenTurnHolderPlayAreaScreen
 ```
-So, This will be activated the moment the player holds down the B-button and presses Select in the main battle menu and will ask if they want forfeit the duel. If the player chooses **No**, the menu will return to normal; if they choose **Yes**, the duel will end with the other player winning.
-## 
-![](https://i.postimg.cc/PJqhTh7M/Doyouwanttoforfeit.png) ![](https://i.postimg.cc/Y0mwDvWT/loss.png)
+
+
+<br/>
+
+
+We're not quite done. We referenced a text that doesn't yet exist. All of the game's text data is located in [src/text](../blob/master/src/text). You can either replace an unused text or add the following text to any of the text files that isn't full. You may want to review the [**Add new text tutorial**](Add-new-text) if you're still unfamiliar with the process.
+
+```
+WouldYouLikeToConcedeText:
+	text "     Would you like to concede?"
+	done
+```
+
+
+<br/>
+
+Congratulations! You've successfully added a concede option to your game. If you're curious what it will look like, here are a couple of screenshots. Technically, this shortcut will be available during any duel. If you intend to retain the Practice Duel with Sam, then you may want to consider disabling the shortcut during that by checking the value stored in wIsPracticeDuel before jumping to `DuelMenuShortcut_ConcedeDuel`, but that's entirely up to you.
+
+![](https://i.postimg.cc/rsjdrT87/poketcg1.png) ![](https://i.postimg.cc/6564N8cK/poketcg2.png)
