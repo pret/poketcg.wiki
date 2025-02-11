@@ -61,6 +61,7 @@ Feel free to contribute one of these!
    - status condition (Burn);
    - impossible cards (Electrode Lv. 40 and Ditto Lv. 20);
 - Gameplay changes:
+   - Implement the mulligan as an option;
    - Only retreat once per turn;
    - Stadium/Supporter/Tool cards;
 - Improvements:
