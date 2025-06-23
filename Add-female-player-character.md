@@ -384,7 +384,7 @@ FemaleText0657:
 	done
 ```
 
-Next, open [src/scripts\psychic_club_lobby.asm](../blob/master/src/scripts\psychic_club_lobby.asm) and make the following changes.
+Next, open [src/scripts/psychic_club_lobby.asm](../blob/master/src/scripts/psychic_club_lobby.asm) and make the following changes.
 ```diff
  Script_Robert:
  	...
