@@ -8,9 +8,10 @@ In the sequel the player has the option to play as a female character, Mint. We'
 4. [Add new event flag for player gender](#4-add-new-event-flag-for-player-gender)
 5. [Create gender selection screen](#5-create-gender-selection-screen)
 6. [Make default name gender-specific](#6-make-default-name-gender-specific)
-7. [Adjust player portrait](#7-adjust-player-portrait)
-8. [Adjust player OW sprite](#8-adjust-player-ow-sprite)
-9. [Adjust Main Menu screen](#9-adjust-main-menu-screen)
+7. [Edit texts with gendered pronouns](#7-edit-texts-with-gendered-pronouns)
+8. [Adjust player portrait](#7-adjust-player-portrait)
+9. [Adjust player OW sprite](#8-adjust-player-ow-sprite)
+10. [Adjust Main Menu screen](#9-adjust-main-menu-screen)
 
 ## 1. Add female player graphics
 
@@ -369,7 +370,67 @@ Right away in the naming screen we can add some logic to attribute a default nam
  Unknown_128f7:
 ```
 
-## 7. Adjust player portrait
+## 7. Edit texts with gendered pronouns
+
+There are a few texts in the base game that use masculine pronouns like "he" or "his" to refer to the player character. These can either be edited to use something more neutral, like the player's name or a second-person pronoun (i.e. you/your), or you can create alternate versions of these texts which use feminine pronouns. You may need to reference the [How to add a new text tutorial](Add-new-text) once again if you're not yet familiar with the process. There are a total of 4 texts that will need to be addressed. They are `Text05a6` from [src/text/text_6.asm](../blob/master/src/text/text_6.asm), `Text05f1` and `Text0657` from [src/text/text_7.asm](../blob/master/src/text/text_7.asm), and `Text06a0` from [src/text/text_8.asm](../blob/master/src/text/text_8.asm).
+
+Let's start with `Text0657` since the most sensible solution for that one is to create a female-specific alternate text. First, create the following text by copying the original and replacing "his" with "her". Remember to add an entry to [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.asm) as well.
+
+```
+FemaleText0657:
+	text "A single match with 4 prizes!"
+	line "Come on, my precious ghosts!"
+	line "Let's make her Pokémon disappear!"
+	done
+```
+
+Next, open [src/scripts\psychic_club_lobby.asm](../blob/master/src/scripts\psychic_club_lobby.asm) and make the following changes.
+```diff
+ Script_Robert:
+ 	...
+ .ows_e98d
+-	print_npc_text Text0657
++	test_if_event_false EVENT_PLAYER_GENDER
++	print_variable_npc_text Text0657, FemaleText0657
+ 	start_duel PRIZES_4, GHOST_DECK_ID, MUSIC_DUEL_THEME_1
+ 	quit_script_fully
+```
+
+And that's it. You can either do the same for the remaining 3 texts or simply edit them to be gender-neutral. For this tutorial, we'll do the latter.
+
+```diff
+ Text05a6:
+-	text "No, Ronald! That cannot be "
+-	line "allowed! He, too, has earned "
++	text "No, Ronald! That cannot be allowed!"
++	line "<RAMNAME>, too, has earned "
+ 	line "the right to inherit the "
+ 	line "Legendary Pokémon Cards!"
+ 	line "Ronald! <RAMNAME>!"
+ 	line "You two must duel to determine who "
+ 	line "will inherit the Legendary Pokémon "
+ 	line "Cards. So say the Rules!"
+ 	done
+```
+
+```diff
+ Text05f1:
+-	text "<RAMNAME> handed his cards to "
++	text "You give all of your cards to"
+ 	line "Dr. Mason."
+ 	done
+```
+
+```diff
+ Text06a0:
+-	text "<RAMNAME> lost all "
+-	line "his Energy cards!"
++	text "You donate all of your extra"
++	line "Energy cards!"
+ 	done
+```
+
+## 8. Adjust player portrait
 
 Now the player's portrait is also dependent on the gender choice. We'll add a branch in `DrawPlayerPortrait`, in [src/home/load_animation.asm](../blob/master/src/home/load_animation.asm):
 
@@ -390,7 +451,7 @@ Now the player's portrait is also dependent on the gender choice. We'll add a br
 
 What's great about this modification is that it takes care of a lot of places where the portrait appears, such as in duels and in the Diary menu.
 
-## 8. Adjust player OW sprite
+## 9. Adjust player OW sprite
 
 To adjust the OW sprite we'll tell the game to load `SPRITE_OW_MINT` instead of the male player sprite. Edit [src/engine/overworld/overworld.asm](../blob/master/src/engine/overworld/overworld.asm):
 
@@ -427,7 +488,7 @@ To adjust the OW sprite we'll tell the game to load `SPRITE_OW_MINT` instead of 
 
 Besides the change in sprite, we also attributed the blue NPC color to the player character.
 
-## 9. Adjust Main Menu screen
+## 10. Adjust Main Menu screen
 
 Almost done! As the last step, we will tweak the Main Menu screen so that it reflects the gender selection made by the player if there is save data. It would be weird to show the male character when the gender choice was female!
 
