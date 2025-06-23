@@ -377,7 +377,7 @@ There are a few texts in the base game that use masculine pronouns like "he" or 
 Let's start with `Text0657` since the most sensible solution for that one is to create a female-specific alternate text. First, create the following text by copying the original and replacing "his" with "her". Remember to add an entry to [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.asm) as well.
 
 ```
-FemaleText0657:
+Text0657_Mint:
 	text "A single match with 4 prizes!"
 	line "Come on, my precious ghosts!"
 	line "Let's make her Pokémon disappear!"
@@ -391,7 +391,7 @@ Next, open [src/scripts/psychic_club_lobby.asm](../blob/master/src/scripts/psych
  .ows_e98d
 -	print_npc_text Text0657
 +	test_if_event_false EVENT_PLAYER_GENDER
-+	print_variable_npc_text Text0657, FemaleText0657
++	print_variable_npc_text Text0657, Text0657_Mint
  	start_duel PRIZES_4, GHOST_DECK_ID, MUSIC_DUEL_THEME_1
  	quit_script_fully
 ```
