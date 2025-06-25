@@ -8,7 +8,7 @@ In the sequel the player has the option to play as a female character, Mint. We'
 4. [Add new event flag for player gender](#4-add-new-event-flag-for-player-gender)
 5. [Create gender selection screen](#5-create-gender-selection-screen)
 6. [Make default name gender-specific](#6-make-default-name-gender-specific)
-7. [Edit texts with gendered pronouns](#7-edit-texts-with-gendered-pronouns)
+7. [Deal with gender references in the text files](#7-deal-with-gender-references-in-the-text-files)
 8. [Adjust player portrait](#7-adjust-player-portrait)
 9. [Adjust player OW sprite](#8-adjust-player-ow-sprite)
 10. [Adjust Main Menu screen](#9-adjust-main-menu-screen)
@@ -370,7 +370,7 @@ Right away in the naming screen we can add some logic to attribute a default nam
  Unknown_128f7:
 ```
 
-## 7. Edit texts with gendered pronouns
+## 7. Deal with gender references in the text files
 
 There are a few texts in the base game that use masculine pronouns like "he" or "his" to refer to the player character. These can either be edited to use something more neutral, like the player's name or a second-person pronoun (i.e. you/your), or you can create alternate versions of these texts which use feminine pronouns. You may need to reference the [How to add a new text tutorial](Add-new-text) once again if you're not yet familiar with the process. There are a total of 4 texts that will need to be addressed. They are `Text05a6` from [src/text/text6.asm](../blob/master/src/text/text6.asm), `Text05f1` and `Text0657` from [src/text/text7.asm](../blob/master/src/text/text7.asm), and `Text06a0` from [src/text/text8.asm](../blob/master/src/text/text8.asm).
 
@@ -396,7 +396,7 @@ Next, open [src/scripts/psychic_club_lobby.asm](../blob/master/src/scripts/psych
  	quit_script_fully
 ```
 
-And that's it. You can either do the same for the remaining 3 texts or simply edit them to be gender-neutral. For this tutorial, we'll do the latter.
+Note that if the original scripting command happens to be `print_text_quit_fully`, then you'll also need to insert `quit_script_fully` in the line below `print_variable_npc_text`. You can either create alternate versions for the remaining 3 texts or simply edit them to be gender-neutral.  For this tutorial, we'll do the latter.
 
 ```diff
  Text05a6:
@@ -429,6 +429,8 @@ And that's it. You can either do the same for the remaining 3 texts or simply ed
 +	line "Energy cards!"
  	done
 ```
+
+There are also several texts that imply the player is male/not female. It's up to you whether or not to change any of these texts. The list includes `Text06a7`, `Text06d8`, `Text0703`, and `Text0708`. They can all be found in [src/text/text8.asm](../blob/master/src/text/text8.asm).
 
 ## 8. Adjust player portrait
 
