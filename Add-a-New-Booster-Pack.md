@@ -402,12 +402,12 @@ To start things off, go to `CreateCardSetListAndInitListCoords`, and add another
  	cp CARD_SET_PROMOTIONAL
 -	jr nz, .laboratory
 +	jr nz, .genesis
- 	lb de, TX_FULLWIDTH3, "FW3_P"
+ 	ldfw de, "P"
  	jr .got_prefix
 +.genesis
 +	cp CARD_SET_GENESIS
 +	jr nz, .laboratory
-+	lb de, TX_FULLWIDTH3, "FW3_E"
++	ldfw de, "E"
 +	jr .got_prefix
  .laboratory
  	cp CARD_SET_LABORATORY
