@@ -1,8 +1,8 @@
 If you're using the lowercase characters on the halfwidth font or you're working on a translation and increased the amount of text, you might notice during the introductory practice duel and maybe even in the main menu that the text starts to become a bit glitched:
 
-<img width="320" height="288" alt="TextOverflowBug1" src="https://github.com/user-attachments/assets/a6a0292d-f609-44fa-bfec-1fa187e38d88" />
-<img width="320" height="288" alt="TextOverflowBug2" src="https://github.com/user-attachments/assets/39023b32-0bb0-4a5a-a6ce-388fe202dc96" />
-<img width="320" height="288" alt="TextOverflowBug3" src="https://github.com/user-attachments/assets/f63edab0-f27d-404b-89f0-c0a3f4249dac" />
+<img width="160" height="144" alt="TextOverflowBug1" src="https://github.com/user-attachments/assets/2e64953c-88c7-47bc-a84b-a67e1b89e382" />
+<img width="160" height="144" alt="TextOverflowBug2" src="https://github.com/user-attachments/assets/8f14d200-bb1c-441a-bcf7-fb78c6a26c97" />
+<img width="160" height="144" alt="TextOverflowBug3" src="https://github.com/user-attachments/assets/4341b9a2-069f-419c-8164-a8ad3a5f0e5a" />
 
 > Don't mind the modifications to some of the characters in the halfwidth font lol
 
@@ -35,7 +35,7 @@ HandleStartMenu:
 
 So now the main menu shouldn't glitch out anymore, like this:
 
-<img width="320" height="288" alt="TextOverflowFix1" src="https://github.com/user-attachments/assets/0c9ce65f-17d8-4958-99a8-b57615ae0c31" />
+<img width="160" height="144" alt="TextOverflowFix1" src="https://github.com/user-attachments/assets/db21c467-387b-45bb-80b6-a9f44d59daf7" />
 
 ## 2. Practice Duel
 
@@ -114,5 +114,5 @@ DrawCardListScreenLayout:
 
 And as you'll be able to see, the tutorial doesn't glitch out anymore either:
 
-<img width="320" height="288" alt="TextOverflowFix2" src="https://github.com/user-attachments/assets/8a88cb70-cf2c-4556-a94c-fdc8697c905a" />
-<img width="320" height="288" alt="TextOverflowFix3" src="https://github.com/user-attachments/assets/0eee810f-8dad-4b11-a7c9-3cbac7d4044d" />
+<img width="160" height="144" alt="TextOverflowFix2" src="https://github.com/user-attachments/assets/0af6c4f3-baac-4e6b-acfc-554719d5c20a" />
+<img width="160" height="144" alt="TextOverflowFix3" src="https://github.com/user-attachments/assets/55534f73-a663-4d4f-904e-6188858b819b" />
