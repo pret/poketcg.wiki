@@ -47,6 +47,7 @@ This is how tutorials show changes made to files:
 - [Remove AI artificial delay](Remove-AI-artificial-delay)
 - [Add a duel shortcut for conceding a match](Adding-a-Forfeit-Option-in-the-duels)
 - [Speed up the duel animations of Drawing Cards, Shuffling Decks, Coin Toss, and Placing Prizes](Speed-up-the-duel-animations-of-Drawing-Cards,-Shuffling-Decks,-Coin-Toss,-and-Placing-Prizes)
+- [Fix lowercase halfwidth font tile overflow glitch](Fix-lowercase-halfwidth-font-tile-overflow-glitch)
 
 ## To do
 
