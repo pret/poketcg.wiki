@@ -46,6 +46,7 @@ This is how tutorials show changes made to files:
 - [Save space and improve performance with RST vectors](Save-space-and-improve-performance-with-RST-vectors)
 - [Remove AI artificial delay](Remove-AI-artificial-delay)
 - [Add a duel shortcut for conceding a match](Adding-a-Forfeit-Option-in-the-duels)
+- [Speed up the duel animations of Drawing Cards, Shuffling Decks, Coin Toss, and Placing Prizes](Speed-up-the-duel-animations-of-Drawing-Cards,-Shuffling-Decks,-Coin-Toss,-and-Placing-Prizes)
 
 ## To do
 
