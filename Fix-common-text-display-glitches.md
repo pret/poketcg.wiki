@@ -35,7 +35,7 @@ PrintCardSelectionList:
 
 <br/>
 
-For the next example, we'll try to do something similar for the booster pack name that gets printed at the top of the screen when viewing a set within the card album that can be accessed from the PC menu. This time, there isn't an existing function to reference, so we'll have to figure out another way to print the name of the booster pack. First, let's find the function that handles updating the rest of the screen when the player scrolls through a card set, so open [src/engine/menus/card_album.asm](../blob/master/src/engine/menus/card_album.asm) and scroll down to `PrintCardSetListEntries`. We'll need to create a table with all of the card set labels and then use the ID stored in wSelectedCardSet to find the appropriate text to print in the top left corner of the screen.
+For the next example, we'll try to do something similar for the booster pack name that gets printed at the top of the screen when viewing a set within the card album. This time, there isn't an existing function to reference, so we'll have to figure out another way to print the name of the booster pack. First, let's find the function that handles updating the rest of the screen when the player scrolls through a card set, so open [src/engine/menus/card_album.asm](../blob/master/src/engine/menus/card_album.asm) and scroll down to `PrintCardSetListEntries`. We'll need to create a table with all of the card set labels and then use the ID stored in wSelectedCardSet to find the appropriate text to print in the top left corner of the screen.
 
 ```diff
 +BoosterNamesTextIDTable::
