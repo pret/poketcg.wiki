@@ -1,4 +1,4 @@
-If you want to speed up some of the animations like Drawing Cards, Shuffling Decks, Coin Toss, or Placing Prizes, then read below.
+If you want to speed up some of the common duel animations, such as drawing cards from the deck, shuffling the deck, tossing coins, and the initial placing of the Prize cards, then read below.
 
 If there are other animations you want to change, a lot of them are labeled in [src/data/duel/animations/duel_animations.asm](../blob/master/src/data/duel/animations/duel_animations.asm).
 If the anim ID is something like `SPRITE_ANIM_167`, then the animation data can be found by searching the source files for `AnimData167`.
@@ -12,13 +12,12 @@ If the anim ID is something like `SPRITE_ANIM_167`, then the animation data can 
 
 ## 1. Drawing Cards
 
-Change the 6s in the following lines to 4 in [src/data/duel/animations/anims3.asm](../blob/master/src/data/duel/animations/anims3.asm):
+Open [src/data/duel/animations/anims3.asm](../blob/master/src/data/duel/animations/anims3.asm) and change each 6 in the second columns of `AnimData163`, `AnimData164`, and `AnimData165` to a 4.
 
 `Both Player & Opponent`
 ```diff
  AnimData163::
  	frame_table AnimFrameTable78
--	frame_data 25, 6, 0, 0
 -	frame_data 25, 6, 0, 0
 -	frame_data 26, 6, 0, 0
 -	frame_data 27, 6, 0, 0
@@ -31,14 +30,14 @@ Change the 6s in the following lines to 4 in [src/data/duel/animations/anims3.as
 +	frame_data 28, 4, 0, 0
 +	frame_data 29, 4, 0, 0
 +	frame_data 30, 4, 0, 0
-+	frame_data 30, -1, 0, 0
+ 	frame_data 30, -1, 0, 0
  	frame_data 0, 0, 0, 0
 ```
 
 `Player`
 ```diff
  AnimData164::
-	frame_table AnimFrameTable78
+ 	frame_table AnimFrameTable78
 -	frame_data 31, 6, 0, 0
 -	frame_data 32, 6, 0, 0
 -	frame_data 33, 6, 0, 0
@@ -51,14 +50,14 @@ Change the 6s in the following lines to 4 in [src/data/duel/animations/anims3.as
 +	frame_data 34, 4, 0, 0
 +	frame_data 35, 4, 0, 0
 +	frame_data 36, 4, 0, 0
-	frame_data 36, -1, 0, 0
-	frame_data 0, 0, 0, 0
+ 	frame_data 36, -1, 0, 0
+ 	frame_data 0, 0, 0, 0
 ```
 
 `Opponent`
 ```diff
  AnimData165::
-	frame_table AnimFrameTable78
+ 	frame_table AnimFrameTable78
 -	frame_data 37, 6, 0, 0
 -	frame_data 38, 6, 0, 0
 -	frame_data 39, 6, 0, 0
@@ -71,18 +70,18 @@ Change the 6s in the following lines to 4 in [src/data/duel/animations/anims3.as
 +	frame_data 40, 4, 0, 0
 +	frame_data 41, 4, 0, 0
 +	frame_data 42, 4, 0, 0
-	frame_data 42, -1, 0, 0
-	frame_data 0, 0, 0, 0
+ 	frame_data 42, -1, 0, 0
+ 	frame_data 0, 0, 0, 0
 ```
 
 ## 2. Shuffling Decks
 
-Change the 3s (and the single random 4) in the following lines to 2 in [src/data/duel/animations/anims3.asm](../blob/master/src/data/duel/animations/anims3.asm):
+Still in [src/data/duel/animations/anims3.asm](../blob/master/src/data/duel/animations/anims3.asm), change each 3 (and the single 4) in the second columns of `AnimData159`, `AnimData160`, and `AnimData161` to a 2.
 
 `Player`
 ```diff
-AnimData159::
-	frame_table AnimFrameTable78
+ AnimData159::
+ 	frame_table AnimFrameTable78
 -	frame_data 6, 3, 0, 0
 -	frame_data 7, 3, 0, 0
 -	frame_data 8, 3, 0, 0
@@ -97,15 +96,15 @@ AnimData159::
 +	frame_data 10, 2, 0, 0
 +	frame_data 11, 2, 0, 0
 +	frame_data 6, 2, 0, 0
-	frame_data 0, 1, 0, 0
-	frame_data 0, -1, 0, 0
-	frame_data 0, 0, 0, 0
+ 	frame_data 0, 1, 0, 0
+ 	frame_data 0, -1, 0, 0
+ 	frame_data 0, 0, 0, 0
 ```
 
 `Opponent`
 ```diff
-AnimData160::
-	frame_table AnimFrameTable78
+ AnimData160::
+ 	frame_table AnimFrameTable78
 -	frame_data 12, 3, 0, 0
 -	frame_data 13, 3, 0, 0
 -	frame_data 14, 3, 0, 0
@@ -120,15 +119,15 @@ AnimData160::
 +	frame_data 16, 2, 0, 0
 +	frame_data 17, 2, 0, 0
 +	frame_data 12, 2, 0, 0
-	frame_data 0, 1, 0, 0
-	frame_data 0, -1, 0, 0
-	frame_data 0, 0, 0, 0
+ 	frame_data 0, 1, 0, 0
+ 	frame_data 0, -1, 0, 0
+ 	frame_data 0, 0, 0, 0
 ```
 
 `Both Player & Opponent`
 ```diff
-AnimData161::
-	frame_table AnimFrameTable78
+ AnimData161::
+ 	frame_table AnimFrameTable78
 -	frame_data 1, 3, 0, 0
 -	frame_data 18, 3, 0, 0
 -	frame_data 19, 3, 0, 0
@@ -150,8 +149,7 @@ AnimData161::
 
 ## 3. Coin Toss
 
-If you make the actual tossing of the coin faster, but not the idle spinning at the start, it will look odd.
-So first you change the 4s in the following lines to 3 in [src/data/duel/animations/anims3.asm](../blob/master/src/data/duel/animations/anims3.asm):
+The coin toss animations are also found in [src/data/duel/animations/anims3.asm](../blob/master/src/data/duel/animations/anims3.asm). If you speed up the tossing of the coin without altering the idle spinning at the start, then the animation will look odd. So let's start by changing each 4 in the second column of `AnimData167` to a 3.
 
 `Idle Spin`
 ```diff
@@ -176,12 +174,12 @@ AnimData167::
 	frame_data 0, 0, 0, 0
 ```
 
-Then, change all the 2s in the following lines to 1 in [src/data/duel/animations/anims3.asm](../blob/master/src/data/duel/animations/anims3.asm):
+Then, replace each 2 in the second columns of `AnimData168` and `AnimData169` with a 1.
 
 `Toss 1`
 ```diff
-AnimData168::
-	frame_table AnimFrameTable79
+ AnimData168::
+ 	frame_table AnimFrameTable79
 -	frame_data 0, 2, 0, -7
 -	frame_data 1, 2, 0, -7
 -	frame_data 2, 2, 0, -6
@@ -248,14 +246,14 @@ AnimData168::
 +	frame_data 2, 1, 0, 2
 +	frame_data 6, 1, 0, 3
 +	frame_data 0, 1, 0, 5
-	frame_data 0, -1, 0, 0
-	frame_data 0, 0, 0, 0
+ 	frame_data 0, -1, 0, 0
+ 	frame_data 0, 0, 0, 0
 ```
 
 `Toss 2`
 ```diff
-AnimData169::
-	frame_table AnimFrameTable79
+ AnimData169::
+ 	frame_table AnimFrameTable79
 -	frame_data 0, 2, 0, -7
 -	frame_data 1, 2, 0, -7
 -	frame_data 2, 2, 0, -6
@@ -322,18 +320,21 @@ AnimData169::
 +	frame_data 2, 1, 0, 2
 +	frame_data 5, 1, 0, 3
 +	frame_data 4, 1, 0, 5
-	frame_data 4, -1, 0, 0
-	frame_data 0, 0, 0, 0
+ 	frame_data 4, -1, 0, 0
+ 	frame_data 0, 0, 0, 0
 ```
 
 ## 4. Placing Prizes
 
-The placing prizes animation works a little different. It's just a delay in frames between drawing each sprite.
-So in [src/engine/duel/core.asm](../blob/master/src/engine/duel/core.asm), a bit below `HandleDuelSetup:` change the following 20 to 11:
-(As after a lot of tweaking, I found that 10 was too fast and 12 too slow. It was really finicky lol.)
+The animation for the placing of Prize cards at the start of the duel is handled a little differently than the previous examples. There's simply a delay in frames between drawing each sprite, so open [src/engine/duel/core.asm](../blob/master/src/engine/duel/core.asm), find the `HandleDuelSetup` function, and change the delay from 20 frames to 11. (After a lot of tweaking, I found that 10 was too fast but 12 seemed too slow.)
 
 ```diff
-.place_prize
+ HandleDuelSetup:
+ 	...
+ .place_prize
 -	ld b, 20 ; frames to delay
 +	ld b, 11 ; frames to delay
+ .loop_delay
+ 	call DoFrame
+ 	call CheckSkipDelayAllowed
 ```
