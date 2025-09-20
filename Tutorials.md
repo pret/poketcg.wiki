@@ -48,8 +48,9 @@ This is how tutorials show changes made to files:
 - [Add a duel shortcut for conceding a match](Adding-a-Forfeit-Option-in-the-duels)
 - [Speed up the duel animations of Drawing Cards, Shuffling Decks, Coin Toss, and Placing Prizes](Speed-up-the-duel-animations-of-Drawing-Cards,-Shuffling-Decks,-Coin-Toss,-and-Placing-Prizes)
 
-## Bug Fixes
+## Miscellaneous
 - [Fix common text display glitches](Fix-common-text-display-glitches)
+- [Replace damage counters with numbers to allow higher HP values (120 → 250)](Replace-damage-counters-with-numbers-to-allow-higher-HP-values-(120-→-250))
 
 ## To do
 
