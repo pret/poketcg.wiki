@@ -152,7 +152,7 @@ The second change in [src/engine/duel/core.asm](../blob/master/src/engine/duel/c
 -	ld b, HP_BAR_LENGTH / 2 ; second row of the HP bar
 -	call SafeCopyDataHLtoDE
 +	; print HP as #/# (current HP/max HP)
-+	ld a, PLAY_AREA_ARENA
++	xor a ; PLAY_AREA_ARENA
 +	call PrintCurrentAndMaxHP
  
  	; print number of attached Pluspower and Defender with respective icon, if any
