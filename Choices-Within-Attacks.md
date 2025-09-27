@@ -34,7 +34,7 @@ PlayerYesNoFlareonEffect:
 	ldtx hl, FlareonYesNoText ; loads the text we made in step 1
 	call TwoItemHorizontalMenu ; defines that this text contains 2 menu items (yes/no)
 	ldh a, [hKeysHeld] ; loads the player's input
-	and B_BUTTON
+	and PAD_B ; was the B button pressed?
 	jr nz, PlayerYesNoFlareonEffect ; this forces the player to select either "Yes" or "No", can't exit
 	ldh a, [hCurMenuItem] ; stores the result in a
 	ldh [hTemp_ffa0], a ; loads what the player selected into hTemp_ffa0
