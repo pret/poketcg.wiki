@@ -372,7 +372,7 @@ Right away in the naming screen we can add some logic to attribute a default nam
 
 ## 7. Deal with gender references in the text files
 
-There are a few texts in the base game that use masculine pronouns like "he" or "his" to refer to the player character. These can either be edited to use something more neutral, like the player's name or a second-person pronoun (i.e. you/your), or you can create alternate versions of these texts which use feminine pronouns. You may need to reference the [How to add a new text tutorial](Add-new-text) once again if you're not yet familiar with the process. There are a total of 4 texts that will need to be addressed. They are `Text05a6` from [src/text/text6.asm](../blob/master/src/text/text6.asm), `Text05f1` and `Text0657` from [src/text/text7.asm](../blob/master/src/text/text7.asm), and `Text06a0` from [src/text/text8.asm](../blob/master/src/text/text8.asm).
+There are several texts in the base game that use masculine pronouns like "he" or "his" to refer to the player character. These can either be edited to use something more neutral, like the player's name or a second-person pronoun (i.e. you/your), or you can create alternate versions of these texts which use feminine pronouns. You may need to reference the [How to add a new text tutorial](Add-new-text) once again if you're not yet familiar with the process. There are a total of 5 texts that will need to be addressed. They are `Text05a6` from [src/text/text6.asm](../blob/master/src/text/text6.asm), `Text05e3`, `Text05f1`, and `Text0657` from [src/text/text7.asm](../blob/master/src/text/text7.asm), and `Text06a0` from [src/text/text8.asm](../blob/master/src/text/text8.asm).
 
 Let's start with `Text0657` since the most sensible solution for that one is to create a female-specific alternate text. First, create the following text by copying the original and replacing "his" with "her". Remember to add an entry to [src/text/text_offsets.asm](../blob/master/src/text/text_offsets.asm) as well.
 
@@ -396,7 +396,7 @@ Next, open [src/scripts/psychic_club_lobby.asm](../blob/master/src/scripts/psych
  	quit_script_fully
 ```
 
-Note that if the original scripting command happens to be `print_text_quit_fully`, then you'll also need to insert `quit_script_fully` in the line below `print_variable_npc_text`. You can either create alternate versions for the remaining 3 texts or simply edit them to be gender-neutral.  For this tutorial, we'll do the latter.
+Note that if the original scripting command happens to be `print_text_quit_fully`, then you'll also need to insert `quit_script_fully` in the line below `print_variable_npc_text`. You can either create alternate versions for the remaining 4 texts or simply edit them to be gender-neutral.  For this tutorial, we'll do the latter.
 
 ```diff
  Text05a6:
@@ -410,6 +410,26 @@ Note that if the original scripting command happens to be `print_text_quit_fully
  	line "You two must duel to determine who "
  	line "will inherit the Legendary Pokémon "
  	line "Cards. So say the Rules!"
+ 	done
+```
+
+```diff
+ Text05e3:
+ 	text "Oh! Why the rush, <RAMNAME>?"
+ 	line "What? "
+ 	line "You want to learn how to play"
+ 	line "the Pokémon Trading Card Game?"
+ 	line "So you, too, finally want to "
+ 	line "start playing the card game. "
+ 	line "Well, dueling is more fun than "
+ 	line "just collecting cards!"
+ 	line "First, you should try playing "
+ 	line "with a Practice Deck. "
+ 	line "Here, I'll give you this Deck. "
+ 	line "And now you need an opponent..."
+ 	line "Hey, Sam!"
+-	line "Play with him for a while!"
++	line "Play with <RAMNAME> for a while!"
  	done
 ```
 
