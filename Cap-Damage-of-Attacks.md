@@ -63,7 +63,7 @@ ApplyExtraWaterEnergyDamageBonus:
 <br/>
 
 
-Now, let's see if we can replicate that damage cap code with another attack from the base game. Still in [src/engine/duel/effect_functions.asm](../blob/master/src/engine/duel/effect_functions.asm), try to locate the primary effect function for one of the Rage attacks. This is one used for Dodrio's Rage attack:
+Now, let's see if we can replicate that damage cap code with another attack from the base game. Still in [src/engine/duel/effect_functions.asm](../blob/master/src/engine/duel/effect_functions.asm), try to locate the primary effect function for one of the Rage attacks. This is the one used for Dodrio's Rage attack:
 
 ```
  DodrioRage_DamageBoostEffect:
@@ -93,7 +93,7 @@ DodrioRage_DamageBoostEffect:
 <br/>
 
 
-Let's try that one more time with a different attack effect. Consider the effect of "Grind", which does X damage times the amount of Energy attached to the attacking Pokémon. This attack's name and description has varied greatly over the years, but it's definitely one of the more common attacks that have variable damage. If we created an effect function for a Grind attack that did 20x damage to the Defending Pokémon, it would probably look something like this:
+Let's try that one more time with a different attack effect. Consider the effect of "Grind", which does X damage times the amount of Energy attached to the attacking Pokémon. This attack's name and description has varied greatly over the years, but it's definitely one of the most common attacks that has variable damage. If we created an effect function for a Grind attack that did 20x damage to the Defending Pokémon, it would probably look something like this:
 
 ```
 Grind_20TimesDamageEffect:
