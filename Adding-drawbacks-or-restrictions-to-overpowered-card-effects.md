@@ -1,10 +1,11 @@
 There are a lot of rather powerful card effects in the Pokémon Trading Card Game. In particular, many of the original Trainer cards were so strong that the Trainers ended up becoming more important than the Pokémon. Eventually, the Supporter subtype was created as the primary balancing mechanism for Trainer cards, but other methods are still used. This tutorial will show you how to implement a few of them by going through some specific examples.
 
-1. [Add a Coin Flip (Energy Removal → Crushing Hammer)](#1-add-a-coin-flip-energy-removal-→-crushing-hammer)
-2. [Must Have More Prizes than Opponent (Gust of Wind → Counter Catcher)](#2-must-have-more-prizes-than-opponent-gust-of-wind-→-counter-catcher)
+1. [Add a Coin Flip (Energy Removal → Crushing Hammer)](#1-add-a-coin-flip)
+2. [Require Player to Have More Prizes than the Opponent (Gust of Wind → Counter Catcher)](#2-require-player-to-have-more-prizes-than-the-opponent)
 
 
-## 1. Add a Coin Flip (Energy Removal → Crushing Hammer)
+## 1. Add a Coin Flip
+### Energy Removal → Crushing Hammer
 
 Adding a coin flip to a powerful attack or card effect is one of the most common balancing mechanisms in the Pokémon Trading Card Game and one that was used almost immediately with the Energy Removal Trainer card. Near the end of the Wizards era of the card game, a coin flip was added to the card, and it was rebranded as [Energy Removal 2](https://pkmncards.com/name/energy-removal-2/). Then, that same effect was given to [Crushing Hammer](https://pkmncards.com/name/crushing-hammer/) in the Black and White series, and it's been reprinted under that name in every generation since.
 
@@ -82,7 +83,7 @@ You might notice that we skipped the effect function for the AI selection. That'
 
 <br/>
 
-The card effect should now functional, but we're not done. The card's description still needs to be updated, so open [src/text/text12.asm](../blob/master/src/text/text12.asm) and edit `EnergyRemovalDescription`.
+The card effect should now be functional, but we're not quite done. The card's description still needs to be updated, so open [src/text/text12.asm](../blob/master/src/text/text12.asm) and edit `EnergyRemovalDescription`.
 
 ```diff
  EnergyRemovalDescription:
@@ -101,7 +102,8 @@ You might also want to change the card's name (under `EnergyRemovalName`) and/or
 <br/>
 
 
-## 2. Must Have More Prizes than Opponent (Gust of Wind → Counter Catcher)
+## 2. Require Player to Have More Prizes than the Opponent
+### Gust of Wind → Counter Catcher
 
 Another common restriction for powerful effects is to require that they can't be used unless you're currently behind in Prize cards (i.e. losing the game). This was originally combined with the Gust of Wind effect in the EX era (Gen 3) of the card game, with the modal card [Pow! Hand Extension](https://pkmncards.com/name/pow-hand-extension/), but it was later simplified and renamed [Counter Catcher](https://pkmncards.com/name/counter-catcher/).
 
