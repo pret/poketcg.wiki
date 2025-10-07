@@ -139,7 +139,7 @@ The final reference is in the function that resets variables at the start of eac
 
 ## 2. Implement a Once Per Turn Restriction for Retreating
 
-The bulk of the retreat code for the duel engine can be found in `[src/engine/duel/core.asm](../blob/master/src/engine/duel/core.asm)`. We'll at least need to modify `DuelMenu_Retreat` and `AttemptRetreat`, which were both already edited during Step 1, but I also recommend some minor refactoring of `DuelMenu_Retreat`, which will move the once per turn flag check to `CheckAbleToRetreat`. We'll start with the changes to `DuelMenu_Retreat`.
+The bulk of the retreat code for the duel engine can be found in [src/engine/duel/core.asm](../blob/master/src/engine/duel/core.asm). We'll at least need to modify `DuelMenu_Retreat` and `AttemptRetreat`, which were both already edited during Step 1, but I also recommend some minor refactoring of `DuelMenu_Retreat`, which will move the once per turn flag check to `CheckAbleToRetreat`. We'll start with the changes to `DuelMenu_Retreat`.
 
 ```diff
  DuelMenu_Retreat:
@@ -591,7 +591,7 @@ You'll also need to set the new turn flag in the main effect function for the Er
 
 <br/>
 
-Finally, create the attack data for Tactful Tangling in [src/data/cards.asm](../blob/master/src/data_cards.asm)...
+Finally, create the attack data for Tactful Tangling in [src/data/cards.asm](../blob/master/src/data/cards.asm)...
 
 ```
 	; attack 1
