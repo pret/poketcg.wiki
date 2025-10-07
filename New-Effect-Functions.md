@@ -6,6 +6,8 @@ This folder contains a repository for new effects that can be programmed into th
 _- Shows how to add a coin flip to the effect of Energy Removal to turn it into Crushing Hammer_
 <br/>
 _- Shows how to add a Prize card comparison to the effect of Gust of Wind to turn it into Counter Catcher_
+<br/>
+_- Shows how to prevent further Trainer cards from being played by replacing the effect of Professor Oak with that of Professor Elm_
 
 ### [Attack Damage Based on the Total Amount of Energy In Play](https://github.com/pret/poketcg/wiki/Attack-Damage-Based-on-the-Total-Amount-of-Energy-In-Play)
 _- An attack effect that does damage based on the total amount of Energy attached to all Pokémon in play._
