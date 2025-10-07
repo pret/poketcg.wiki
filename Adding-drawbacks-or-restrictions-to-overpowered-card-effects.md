@@ -173,7 +173,7 @@ I recommend changing the card's name (under `GustOfWindName`) and sprite as well
 
 Before creating Supporter cards, the developers of the card game experimented with a similar mechanic in the Neo Genesis set. These new cards prevented all other Trainer cards from being played for the rest of the turn. While this is actually a greater setback than the Supporter rule that followed, drawing seven cards is probably significant enough to warrant such a severe downside. Unsurprisingly, [Professor Elm](https://pkmncards.com/name/professor-elm/) was created with this restriction in an attempt to make a more balanced version of Professor Oak. Let's see if we can do the same by updating Professor Oak's effect in the game to that of Professor Elm.
 
-The simplest way to implement this type of restriction would be to utilize the flag for Psyduck's Headache attack (SUBSTATUS3_HEADACHE_F) because that already prevents Trainer cards from being played. Plus, it's usually a good idea to consolidate similar effects in order to conserve space. The only downside to using the Headache flag would be having to edit `UnableToUseTrainerDueToHeadacheText` in [src/text/text2.asm](../blob/master/src/text/text2.asm) to use more generic wording. If you would rather keep the unique text notifications, you can learn how to set up the appropriate flags in the [Create Turn Flags tutorial](Create-turn-flags-to-limit-retreating-to-once-per-turn-and-make-new-card-effects); the **Forbid Player from Attacking or Using Trainers for the Rest of the Turn** even mentions adding this specific effect.
+The simplest way to implement this type of restriction would be to utilize the flag for Psyduck's Headache attack (SUBSTATUS3_HEADACHE_F) because that already prevents Trainer cards from being played. Plus, it's usually a good idea to consolidate similar effects in order to conserve space. The only downside to using the Headache flag would be having to edit `UnableToUseTrainerDueToHeadacheText` in [src/text/text2.asm](../blob/master/src/text/text2.asm) to use more generic wording. If you would rather keep the unique text notifications, you can learn how to set up a separate flag in the [Create Turn Flags tutorial](Create-turn-flags-to-limit-retreating-to-once-per-turn-and-make-new-card-effects); the **Forbid Player from Attacking or Using Trainers for the Rest of the Turn** example even mentions adding this specific effect.
 
 Like with most card effects, the core effect is handled in [src/engine/duel/effect_functions.asm](../blob/master/src/engine/duel/effect_functions.asm). We'll prevent further Trainer cards from being played by setting the substatus flag for Headache. We also have to adjust the code for discarding the player's hand, which should instead be shuffled back into the deck.
 
@@ -215,11 +215,11 @@ Like with most card effects, the core effect is handled in [src/engine/duel/effe
 
 <br/>
 
-It would also be a good idea to update the code that determines whether or not the AI decides to play Professor Oak; however, that's somewhat outside the scope of this tutorial. If you're interested, open [src/engine/duel/ai/trainer_cards.asm](../blob/master/src/engine/duel/ai/trainer_cards.asm), and scroll down to `AIDecide_ProfessorOak`. Unfortunately, it's a rather long function, but you can probably ignore the subroutines at the end that handle specific decks, especially if you're editing or removing those decks for your romhack.
+It would also be a good idea to update the code that determines whether or not the AI decides to play Professor Oak since some of the logic is based around the hand being discarded rather than shuffled into the deck; however, that's somewhat outside the scope of this tutorial. If you're interested, open [src/engine/duel/ai/trainer_cards.asm](../blob/master/src/engine/duel/ai/trainer_cards.asm), and scroll down to `AIDecide_ProfessorOak`. Unfortunately, it's a rather long function, but you can probably ignore the subroutines at the end that handle specific decks, especially if you're editing or removing those decks for your romhack.
 
 <br/>
 
-The final step is to handle the text changes. First, open [src/text/text2.asm](../blob/master/src/text/text12.asm) and remove "Headache" from the notification text.
+The final step is to handle the text changes. First, open [src/text/text2.asm](../blob/master/src/text/text2.asm) and remove "Headache" from the notification text.
 
 ```diff
  UnableToUseTrainerDueToHeadacheText:
