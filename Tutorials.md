@@ -39,6 +39,7 @@ This is how tutorials show changes made to files:
 - [Update confusion mechanic](Update-the-confusion-mechanic)
 - [Don't allow first turn attacks](Don't-allow-first-turn-attacks)
 - [Adjust Weakness and Resistance Modifiers](Adjust-Weakness-and-Resistance-Modifiers)
+- [Create turn flags to limit retreating to once per turn and make new card effects](Create-turn-flags-to-limit-retreating-to-once-per-turn-and-make-new-card-effects)
 
 ## Improvements
 
