@@ -287,11 +287,11 @@ AttemptRetreat:
 
 Before moving on, make sure you define the text that we referenced in `CheckAbleToRetreat`. You can either replace one of the unused texts or add it to any of the text files that isn't yet full. Feel free to review the [How to add a new text tutorial](Add-new-text) if you're still unfamiliar with the process.
 
-``
+```
 MayOnlyRetreatOncePerTurnText:
 	text "You may only retreat once per turn."
 	done
-``
+```
 
 <br/>
 
@@ -397,7 +397,7 @@ CardNameEffectCommands:
 
 <br/>
 
-Finally, define the above functions in [src/engine/duel/effect_functions.asm](../blob/master/src/engine/duel/effect_functions.asm). Depending on the actual effect of the Trainer card, you might need to merge the provided contents for `CardName_PreviouslyPlayedCheck` with other checks that would prevent the card from being played. Also, the "..." in `CardName_Effect` is where the core effect of the Trainer card would go; although, any player selection aspects would probably go in another effect function/command.
+Finally, define the above functions in [src/engine/duel/effect_functions.asm](../blob/master/src/engine/duel/effect_functions.asm). Depending on the actual effect of the Trainer card, you might need to merge the provided contents for `CardName_PreviouslyPlayedCheck` with other checks that would prevent the card from being played. Also, the "..." in `CardName_Effect` is where the core effect of the Trainer card would go; although, any player selection aspects would probably go in another effect function/command. Remember to define the notification text as well (`AlreadyPlayedCardNameText`); see the [How to add a new text tutorial](Add-new-text) for more details.
 
 ```
 ; returns carry if another copy of this card was already played this turn
@@ -456,6 +456,7 @@ Most prevention effects are handled by functions in [src/home/substatus.asm](../
 -; it unable to attack. also return in hl the text id to be displayed
 +; return carry if an effect is preventing the turn holder's Active Pokémon from attacking
 +; with text ID for corresponding notification text in hl.
++; preserves bc and de
 HandleCantAttackSubstatus::
 +	ld a, [wOncePerTurnFlags]
 +	bit UNABLE_TO_ATTACK_THIS_TURN_F, a
@@ -506,7 +507,7 @@ HandleCantAttackSubstatus::
 
 <br/>
 
-The final step is to define the newly referenced text(s). See the [How to add a new text tutorial](Add-new-text) for more details. If your flag is used for several different effects, then you'll have to write something more general, like these:
+The final step is to define the newly referenced text(s). See the [How to add a new text tutorial](Add-new-text) for more details. If your flag is used for several different effects, then you'll have to write something more generic, like these:
 
 ```
 UnableToAttackThisTurnText:
@@ -579,7 +580,7 @@ TactfulTangling_AIEffect:
 	jp SetDefiniteAIDamage
 ```
 
-You'll also need to set the new turn flag in the main effect function for the Erika's Invitation card, the function that's listed after `EFFECTCMDTYPE_BEFORE_DAMAGE` in the effect commands. You would obviously need to add the card to the game first. Suffice it to say that this is beyond the parameters of the current example, but if you would like to do so, then you would most likely be able to base its effect commands/functions off of the ones for Pokémon Flute. After creating the card, you would add the following lines to the beginning of its final effect function.
+You'll also need to set the new turn flag in the main effect function for the Erika's Invitation card (listed after `EFFECTCMDTYPE_BEFORE_DAMAGE` in effect commands). You would obviously need to add the card to the game first. Suffice it to say that this is beyond the parameters of the current example, but if you would like to do so, then you would most likely be able to base its effect commands/functions off of the ones for Pokémon Flute. After creating the card, you would add the following lines to the beginning of its final effect function.
 
 ```diff
  ErikasInvitation_PlaceInPlayEffect:
