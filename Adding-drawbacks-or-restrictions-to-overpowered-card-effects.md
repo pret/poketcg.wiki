@@ -1,7 +1,11 @@
-There are a lot of rather powerful card effects in the Pokémon Trading Card Game. In particular, many of the original Trainer cards were so strong that the Trainers ended up becoming more important than the Pokémon. Eventually, the Supporter subtype was created as the primary balancing mechanism for Trainer cards, but other methods are still used. This tutorial will show you how to implement a few of them by going through some specific examples.
+There are a lot of rather powerful card effects in the Pokémon Trading Card Game. In particular, many of the original Trainer cards were so strong that the Trainers ended up becoming more important than the Pokémon. Eventually, the Supporter subtype was created as the primary balancing mechanism for Trainer cards, but other methods are still used. This tutorial will show you how to implement a few of them by going through some specific examples. You can also see a few less specific examples if you check out the **Potential Card Effects** section in the [Create Turn Flags tutorial](Create-turn-flags-to-limit-retreating-to-once-per-turn-and-make-new-card-effects).
 
 1. [Add a Coin Flip (Energy Removal → Crushing Hammer)](#1-add-a-coin-flip)
 2. [Require Player to Have More Prizes than the Opponent (Gust of Wind → Counter Catcher)](#2-require-player-to-have-more-prizes-than-the-opponent)
+3. [Prevent Further Trainer Cards from Being Played That Turn (Professor Oak → Professor Elm)](#3-prevent-further-trainer-cards-from-being-played-that-turn)
+
+
+<br/>
 
 
 ## 1. Add a Coin Flip
@@ -134,7 +138,7 @@ You might also consider replacing `ATK_ANIM_GUST_OF_WIND` in `GustOfWind_SwitchE
 
 <br/>
 
-Next, we need to define the new text that was referenced in `GustOfWind_BenchCheck`. You can either replace one of the unused texts or add it to any of the text files that isn't yet full. Feel free to review the [Add New Text](Add-new-text) tutorial if you're still unfamiliar with the process.
+Next, we need to define the new text that was referenced in `GustOfWind_BenchCheck`. You can either replace one of the unused texts or add it to any of the text files that isn't yet full. Feel free to review the [How to add a new text tutorial](Add-new-text) if you're still unfamiliar with the process.
 
 ```
 NotMorePrizesThanOpponentText:
@@ -159,3 +163,82 @@ While you're at it, open [src/text/text13.asm](../blob/master/src/text/text13.as
 ```
 
 I recommend changing the card's name (under `GustOfWindName`) and sprite as well, but that's up to you. And I'll again note that you can also rename all of the labels and comments scattered throughout the disassembly if you want, but it isn't strictly necessary.
+
+
+<br/>
+
+
+## 3. Prevent Further Trainer Cards from Being Played That Turn
+### Professor Oak → Professor Elm
+
+Before creating Supporter cards, the developers of the card game experimented with a similar mechanic in the Neo Genesis set. These new cards prevented all other Trainer cards from being played for the rest of the turn. While this is actually a greater setback than the Supporter rule that followed, drawing seven cards is probably significant enough to warrant such a severe downside. Unsurprisingly, [Professor Elm](https://pkmncards.com/name/professor-elm/) was created with this restriction in an attempt to make a more balanced version of Professor Oak. Let's see if we can do the same by updating Professor Oak's effect in the game to that of Professor Elm.
+
+The simplest way to implement this type of restriction would be to utilize the flag for Psyduck's Headache attack (SUBSTATUS3_HEADACHE_F) because that already prevents Trainer cards from being played. Plus, it's usually a good idea to consolidate similar effects in order to conserve space. The only downside to using the Headache flag would be having to edit `UnableToUseTrainerDueToHeadacheText` in [src/text/text2.asm](../blob/master/src/text/text2.asm) to use more generic wording. If you would rather keep the unique text notifications, you can learn how to set up the appropriate flags in the [Create Turn Flags tutorial](Create-turn-flags-to-limit-retreating-to-once-per-turn-and-make-new-card-effects); the **Forbid Player from Attacking or Using Trainers for the Rest of the Turn** even mentions adding this specific effect.
+
+Like with most card effects, the core effect is handled in [src/engine/duel/effect_functions.asm](../blob/master/src/engine/duel/effect_functions.asm). We'll prevent further Trainer cards from being played by setting the substatus flag for Headache. We also have to adjust the code for discarding the player's hand, which should instead be shuffled back into the deck.
+
+```diff
+ ProfessorOakEffect:
+-; discard hand
++; return hand to the deck
+	call CreateHandCardList
+	call SortCardsInDuelTempListByID
+	ld hl, wDuelTempList
+-.discard_loop
++.loop_hand_cards
+	ld a, [hli]
+	cp $ff
+	jr z, .draw_cards
+	call RemoveCardFromHand
+-	call PutCardInDiscardPile
+-	jr .discard_loop
++	call ReturnCardToDeck
++	jr .loop_hand_cards
+
+ .draw_cards
++	call ShuffleCardsInDeck
+	ld a, 7
+	bank1call DisplayDrawNCardsScreen
+	ld c, 7
+ .draw_loop
+	call DrawCardFromDeck
+	jr c, .done
+	call AddCardToHand
+	dec c
+	jr nz, .draw_loop
+ .done
++	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
++	call GetTurnDuelistVariable
++	set SUBSTATUS3_HEADACHE_F, [hl]
+	ret
+```
+
+<br/>
+
+It would also be a good idea to update the code that determines whether or not the AI decides to play Professor Oak; however, that's somewhat outside the scope of this tutorial. If you're interested, open [src/engine/duel/ai/trainer_cards.asm](../blob/master/src/engine/duel/ai/trainer_cards.asm), and scroll down to `AIDecide_ProfessorOak`. Unfortunately, it's a rather long function, but you can probably ignore the subroutines at the end that handle specific decks, especially if you're editing or removing those decks for your romhack.
+
+<br/>
+
+The final step is to handle the text changes. First, open [src/text/text2.asm](../blob/master/src/text/text12.asm) and remove "Headache" from the notification text.
+
+```diff
+ UnableToUseTrainerDueToHeadacheText:
+	text "Unable to use a Trainer card"
+-	line "due to the effects of Headache."
++	line "until your next turn."
+	done
+```
+
+Then, open [src/text/text12.asm](../blob/master/src/text/text12.asm), and edit Professor Oak's card text to match the new effect. If this causes a bank overflow, then you can try moving a few of the texts at the end of text12.asm to the beginning of text13.asm.
+
+```diff
+ ProfessorOakDescription:
+-	text "Discard your hand, then draw 7"
+-	line "cards."
++	text "Shuffle your hand into your deck."
++	line "Then, draw 7 cards. You can’t play"
++	line "any more Trainer cards this turn."
+	done
+```
+
+I recommend changing the card's name (under `ProfessorOakName`) and sprite as well, but that's up to you. I'll also reiterate that you can rename all of the labels and comments scattered throughout the disassembly if you want, but it isn't strictly necessary.
