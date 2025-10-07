@@ -5,7 +5,7 @@ This tutorial will help you to set up turn flags. To better understand the conce
 1. [Designate a WRAM Byte for Once Per Turn Flags](#1-designate-a-wram-byte-for-once-per-turn-flags)
 2. [Implement a Once Per Turn Restriction for Retreating](#2-implement-a-once-per-turn-restriction-for-retreating)
 3. [Potential Card Effects:](#3-potential-card-effects)
-	- [Prevent a Card From Being Played Twice in the Same Turn](#prevent-a-card-from-being-played-twice-in-the-same-turn)
+	- [Only Allow a Specific Card/Effect to Be Used Once Each Turn](#only-allow-a-specific-card-or-effect-to-be-used-once-each-turn)
 	- [Forbid Player from Attacking or Using Trainers for the Rest of the Turn](#forbid-player-from-attacking-or-using-trainers-for-the-rest-of-the-turn)
 	- [Increased Attack Damage if a Specific Card Was Played That Turn](#increased-attack-damage-if-a-specific-card-was-played-that-turn)
 
@@ -372,7 +372,7 @@ You'll also need to delete the reference in [src/engine/duel/ai/init.asm](../blo
 
 ## 3. Potential Card Effects
 
-### Prevent a Card From Being Played Twice in the Same Turn
+### Only Allow a Specific Card or Effect to Be Used Once Each Turn
 
 One of the simplest card effects you could create would probably be for an overpowered Trainer card that prevented any other copy of that card from being played during the same turn, sort of like a weaker Supporter effect. It's worth noting that this type of restriction could also be used to limit a strong Pokémon Power, like the ones found on the Legendary Cards, but our example will be for a Trainer card.
 
