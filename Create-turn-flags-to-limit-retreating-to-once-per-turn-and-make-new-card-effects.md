@@ -17,6 +17,8 @@ This tutorial will help you to set up turn flags. To better understand the conce
 
 Normally, we would label an unused byte in [src/wram.asm](../blob/master/src/wram.asm), but in this instance, it makes more sense to repurpose one of the wram bytes that already acts like a once per turn flag. `wConfusionRetreatCheckWasUnsuccessful` is a good option. It's already set up as a boolean, meaning that there are only 2 possible values for the byte (TRUE/FALSE), and it's reset at the start of each turn by `InitVariablesToBeginTurn`. `wAlreadyPlayedEnergy` would also work, but it's referenced a lot more than `wConfusionRetreatCheckWasUnsuccessful` in the AI files, so converting it into a flag would require more adjustments to the engine code. We'll also be using our new retreat flag during step 2.
 
+**Warning**: If you end up using a different wram byte for turn flags, make sure that it's listed in `DuelDataToSave`, which can be found in [src/engine/duel/core.asm](../blob/master/src/engine/duel/core.asm). Otherwise, the flags won't work properly after resetting the game and selecting the "Continue Duel" option.
+
 ```diff
  wAlreadyPlayedEnergy:: ; cc0b
 	ds $1
@@ -119,7 +121,7 @@ The edits to `AttemptRetreat` will be a little different since we need to set/re
 	ret
 ```
 
-The final reference is in the function that resets variables at the start of each turn. You may notice that there are 2 other wram bytes being reset. `wAlreadyPlayedEnergy`, which we mentioned earlier, and `wGotHeadsFromSandAttackOrSmokescreenCheck` also function as booleans, so they could safely be added to `wOncePerTurnFlags` if you want to use those bytes for some other purpose. You just need to copy the above steps and change all of the references to the original bytes. Depending on the scope of your game, you might even want to create a second byte for turn flags (e.g. wMiscTurnFlags).
+The final reference is in the function that resets variables at the start of each turn. You may notice that there are 2 other wram bytes being reset. `wAlreadyPlayedEnergy`, which we mentioned earlier, and `wGotHeadsFromSandAttackOrSmokescreenCheck` also function as booleans, so they could safely be added to `wOncePerTurnFlags` if you want to use those bytes for some other purpose. You just need to copy the above steps and change all of the references to the original bytes. Depending on the scope of your game, you might even want to create a second byte for turn flags (e.g. wMiscTurnFlags). If you do, remember to add any new flag bytes to `DuelDataToSave`; although, both `wGotHeadsFromSandAttackOrSmokescreenCheck` and `wAlreadyPlayedEnergy` are already on the list.
 
 ```diff
  InitVariablesToBeginTurn:
