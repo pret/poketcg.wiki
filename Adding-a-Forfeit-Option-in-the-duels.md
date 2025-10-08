@@ -7,17 +7,18 @@ Hello! In this tutorial, we are going to add a way for the player to forfeit a d
 We'll begin by opening [src/engine/duel/core.asm](../blob/master/src/engine/duel/core.asm), which contains most of the code relating to the duel engine. Scroll down to the `PrintDuelMenuAndHandleInput` function, and add another conditional jump for the **SELECT** button at the end of the .handle_input subroutine *([line **329**](../blob/master/src/engine/duel/core.asm#L329) in the base disassembly.)* Since nearly all of the button combinations involving the **B** button are currently assigned to other shortcuts, we're forced to use **B + SELECT** for our concede option.
 
 ```diff
+ PrintDuelMenuAndHandleInput:
  	...
- 	bit D_RIGHT_F, a
- 	jr nz, DuelMenuShortcut_OpponentDiscardPile
- 	bit START_F, a
- 	jp nz, DuelMenuShortcut_OpponentActivePokemon
-+	bit SELECT_F, a
+	bit B_PAD_RIGHT, a
+	jr nz, DuelMenuShortcut_OpponentDiscardPile
+	bit B_PAD_START, a
+	jp nz, DuelMenuShortcut_OpponentActivePokemon
++	bit B_PAD_SELECT, a
 +	jp nz, DuelMenuShortcut_ConcedeDuel
 
  .b_not_held
  	ldh a, [hKeysPressed]
- 	and START
+ 	and PAD_START
  	...
 ```
 
@@ -53,7 +54,7 @@ OpenNonTurnHolderPlayAreaScreen:
 <br/>
 
 
-We're not quite done. We referenced a text that doesn't yet exist. All of the game's text data is located in [src/text](../blob/master/src/text). You can either replace an unused text or add the following text to any of the text files that isn't full. You may want to review the [**Add new text tutorial**](Add-new-text) if you're still unfamiliar with the process.
+We're not quite done. We referenced a text that doesn't yet exist. All of the game's text data is located in [src/text](../blob/master/src/text). You can either replace an unused text or add the following text to any of the text files that isn't full. You may want to review the [**How to add a new text tutorial**](Add-new-text) if you're still unfamiliar with the process.
 
 ```
 WouldYouLikeToConcedeText:
