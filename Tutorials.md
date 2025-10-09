@@ -36,20 +36,22 @@ This is how tutorials show changes made to files:
 
 ## Gameplay changes
 
-- [Update confusion mechanic](Update-the-confusion-mechanic)
-- [Don't allow first turn attacks](Don't-allow-first-turn-attacks)
 - [Adjust Weakness and Resistance Modifiers](Adjust-Weakness-and-Resistance-Modifiers)
 - [Create turn flags to limit retreating to once per turn and make new card effects](Create-turn-flags-to-limit-retreating-to-once-per-turn-and-make-new-card-effects)
+- [Don't allow first turn attacks](Don't-allow-first-turn-attacks)
+- [Update confusion mechanic](Update-the-confusion-mechanic)
 
 ## Improvements
 
-- [Make AI be able to use attacks with any energy color combinations](Make-AI-be-able-to-use-attacks-with-any-energy-color-combination)
-- [Save space and improve performance with RST vectors](Save-space-and-improve-performance-with-RST-vectors)
-- [Remove AI artificial delay](Remove-AI-artificial-delay)
 - [Add a duel shortcut for conceding a match](Adding-a-Forfeit-Option-in-the-duels)
+- [Make AI be able to use attacks with any energy color combinations](Make-AI-be-able-to-use-attacks-with-any-energy-color-combination)
+- [Remove AI artificial delay](Remove-AI-artificial-delay)
+- [Save space and improve performance with RST vectors](Save-space-and-improve-performance-with-RST-vectors)
 - [Speed up the duel animations of Drawing Cards, Shuffling Decks, Coin Toss, and Placing Prizes](Speed-up-the-duel-animations-of-Drawing-Cards,-Shuffling-Decks,-Coin-Toss,-and-Placing-Prizes)
+- [Speed up the start of the game (e.g. faster text speed, skip tutorial, etc.)](Speed-up-the-start-of-the-game)
 
 ## Miscellaneous
+
 - [Fix common text display glitches](Fix-common-text-display-glitches)
 - [Replace damage counters with numbers to allow higher HP values (120 → 250)](Replace-damage-counters-with-numbers-to-allow-higher-HP-values-(120-→-250))
 
@@ -68,6 +70,5 @@ Feel free to contribute one of these!
    - impossible cards (Electrode Lv. 40 and Ditto Lv. 20);
 - Gameplay changes:
    - Implement the mulligan as an option;
-   - Only retreat once per turn;
    - Stadium/Supporter/Tool cards;
 - Improvements:
