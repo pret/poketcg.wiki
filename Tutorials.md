@@ -12,13 +12,13 @@ This is how tutorials show changes made to files:
 - [Port from Pokémon TCG 2](#port-from-pokémon-tcg-2)
 - [Gameplay changes](#gameplay-changes)
 - [Improvements](#Improvements)
+- [Miscellaneous](#Miscellaneous)
 - [To do](#to-do)
 
 ## Assembly programming
-- [Opcode Reference](https://rgbds.gbdev.io/docs/v0.7.0/gbz80.7)
+- [Opcode Reference](https://rgbds.gbdev.io/docs/v0.9.4/gbz80.7)
 - [Opcode Table](https://gbdev.io/gb-opcodes/optables/)
 - [Pan Docs](https://gbdev.io/pandocs/single.html)
-- [GB ASM Tutorial](https://eldred.fr/gb-asm-tutorial/)
 - [more gbdev resources](https://gbdev.io/resources.html#asm)
 
 ## How to add a new…
