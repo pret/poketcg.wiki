@@ -180,6 +180,10 @@ Like with most card effects, the core effect is handled in [src/engine/duel/effe
 ```diff
  ProfessorOakEffect:
 -; discard hand
++; discard this Trainer card before returning the hand to the deck
++	ldh a, [hTempCardIndex_ff9f]
++	call RemoveCardFromHand
++	call PutCardInDiscardPile
 +; return hand to the deck
 	call CreateHandCardList
 	call SortCardsInDuelTempListByID
@@ -207,6 +211,7 @@ Like with most card effects, the core effect is handled in [src/engine/duel/effe
 	dec c
 	jr nz, .draw_loop
  .done
++; set the flag that will prevent other Trainer cards from being played
 +	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
 +	call GetTurnDuelistVariable
 +	set SUBSTATUS3_HEADACHE_F, [hl]
