@@ -31,7 +31,7 @@ Here we respected the logical order of the cards, inserting it as the last Grass
 
 ## 2. Define the card data
 
-Edit [src/data/card.asm](../blob/master/src/data/card.asm):
+Edit [src/data/cards.asm](../blob/master/src/data/cards.asm):
 
 ```diff
  CardPointers::
