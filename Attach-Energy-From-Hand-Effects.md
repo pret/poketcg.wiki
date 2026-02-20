@@ -190,7 +190,7 @@ Likewise, the effect of attaching an energy card from hand to field as a pokemon
 +	or a
 +	;fallthrough to AttachBasicEnergyCardFromHandToPkmnEffect
 
-AttachBasicEnergyCardFromHandToPkmnEffect:
+Attach1BasicEnergyFromHandToPokemonEffect:
 	call CreateHandCardList
       ...
       ...
