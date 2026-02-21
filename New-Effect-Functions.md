@@ -9,6 +9,9 @@ _- Shows how to add a Prize card comparison to the effect of Gust of Wind to tur
 <br/>
 _- Shows how to prevent further Trainer cards from being played by replacing the effect of Professor Oak with that of Professor Elm_
 
+### [Attach Energy from hand](https://github.com/pret/poketcg/wiki/Attach-Energy-From-Hand-Effects)
+_- Effect commands for attaching Energy cards from the hand to a Pokémon in the play area._
+
 ### [Attack Damage Based on the Total Amount of Energy In Play](https://github.com/pret/poketcg/wiki/Attack-Damage-Based-on-the-Total-Amount-of-Energy-In-Play)
 _- An attack effect that does damage based on the total amount of Energy attached to all Pokémon in play._
 
