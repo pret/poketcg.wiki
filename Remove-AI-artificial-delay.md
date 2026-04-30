@@ -23,7 +23,7 @@ On the other hand, if you want to remove this functionality completely then read
 ## Contents
 
 1. [Remove delay logic](#1-remove-delay-logic)
-2. [Disallow opponent attack on first turn](#2-remove-rest-of-logic-regarding-the-delay)
+2. [Remove rest of logic regarding the delay](#2-remove-rest-of-logic-regarding-the-delay)
 
 ## 1. Remove delay logic
 
