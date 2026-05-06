@@ -54,6 +54,7 @@ This is how tutorials show changes made to files:
 
 - [Fix common text display glitches](Fix-common-text-display-glitches)
 - [Replace damage counters with numbers to allow higher HP values (120 → 250)](Replace-damage-counters-with-numbers-to-allow-higher-HP-values-(120-→-250))
+- [Expanded Weakness and Resistance modifer](https://github.com/pret/poketcg/wiki/Expanded-Weakness-Resistance-Modifiers)
 
 ## To do
 
