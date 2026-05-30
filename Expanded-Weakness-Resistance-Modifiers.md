@@ -220,7 +220,7 @@ ApplyDamageModifiers_DamageToSelf::
 	and b
 	jr z, .not_resistant
 -	ld hl, -30
-
++ call SwapTurn
 +       ld a,  DUELVARS_ARENA_CARD 
 +	call GetTurnDuelistVariable
 +	call LoadCardDataToBuffer2_FromDeckIndex
