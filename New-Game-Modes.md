@@ -252,7 +252,7 @@ And that's it, you now have a new mode which can do certain things depending on 
 
 ## 3. Example of How To Use
 
-Throughout this tutorial, we used an example of "Hard mode" using the Points System (https://github.com/pret/poketcg/wiki/Points-System). In brief, the points system assigns point values to every card, ranging from 0 to 4. These points can be tallied up for the entire deck and displayed on screen. This fact can be used to create a new, more difficult mode, wherein the NPCs have no restrictions but the player's deck must be below a certain number of points.
+Throughout this tutorial, we used an example of "Hard mode" using the [Points System](https://github.com/pret/poketcg/wiki/Points-System). In brief, the points system assigns point values to every card, ranging from 0 to 4. These points can be tallied up for the entire deck and displayed on screen. This fact can be used to create a new, more difficult mode, wherein the NPCs have no restrictions but the player's deck must be below a certain number of points.
 
 To implement that specifically, go to Use Case 2 in the Points System page. This tutorial will not cover it, but suffice it to say that this counts as an alternative mode for the game due to the player being forced to have a certain number of points in their deck. 
 
