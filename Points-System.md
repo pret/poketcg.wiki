@@ -417,20 +417,174 @@ You can also switch around the logic of this jump in order to make an NPC duel y
 
 We all know that the NPCs in this game aren't very hard to beat. Yes we can give them better decks, but the AI can only do so much even with the sequel's improvements. 
 
-So what if instead, it was possible to make the game harder via another axis? Using the points system, it becomes possible to limit how good the player's deck can be by capping it at a maximum number of points! In order to not make this tutorial too long, implementing a hard mode has been done in a different tutorial, found here: (LINK GOES HERE WHEN IM DONE WITH IT)
+So what if instead, it was possible to make the game harder via another axis? Using the points system, it becomes possible to limit how good the player's deck can be by capping it at a maximum number of points! In order to not make this tutorial too long, implementing a hard mode has been done in a different tutorial, found here: [New Game Modes](https://github.com/pret/poketcg/wiki/New-Game-Modes). But you have a new game mode enabled, read on for how to do a hard mode using the points system.
 
-To give a brief summary though, the important thing is to go back into `deck_configuration.asm` and then into `SaveDeckConfiguration:`. Then, 
+Since the points system assigns point values to every card, ranging from 0 to 4, these points can be tallied up for the entire deck and displayed on screen. This fact can be used to create a new, more difficult mode, wherein the NPCs have no restrictions but the player's deck must be below a certain number of points. In the example above, the maximum point total was 100, so we will reference that as an example of how to do hard mode using points.
+
+Special note: It is not recommended to have your card's point values be 5 or above. This is because the game can only display values between 0-255, with 4 as the max point value, the maximum number of points in a deck is 240, under the limit. But with 5+ it may go over the limit and cause strange graphical errors. 
+
+First to establish a points system hard mode, go to engine -> menus -> `deck_configuration` and add the following under `DrawCardTypeIconsAndPrintCardCounts:`
 
 ```diff
-+call GetTotalPointsInPlayersDeck
-+	cp 100		       ; Points needed, must be equal to or less to be valid.
-+	jr c, .Checkif60Cards  ; If valid, proceed to checking if the deck is 60 cards exactly.
-+	ldtx hl, ThisDeckHasTooManyPoints  ; if not, print a message saying there's too many points
-+	call DrawWideTextBox_WaitForInput
-+	jr .ReturntoConfigQuestion_Points   ; Go to a new label to solve this issue
+
+DrawCardTypeIconsAndPrintCardCounts:
+	call Set_OBJ_8x8
+	call PrepareMenuGraphics
+	lb bc, 0, 5
+	ld a, SYM_BOX_TOP
+	call FillBGMapLineWithA
+	call DrawCardTypeIcons		
+	call PrintCardTypeCounts 	
+	lb de, 15, 0			
+	call PrintTotalCardCount	
+	lb de, 17, 0			
+	call PrintSlashSixty		
+
++	farcall IsHardModeEnabled       ; Check if hard mode is enablded
++	jr c, .No                       ; if not, go to .no
++	ld hl, PointsText 		; places "Points:" on the deck building screen
++	call PlaceTextItems			
++	call PrintTotalPointsNumber     ; Places the total number of points in the deck on the deck building screen
++	lb de, 8, 0                     ; coordinates of...
++	call PrintSlashMaxPoints        ; A symbol displaying the maximum number of points a deck should have
++.No
+	call EnableLCD
+	ret
+
++PrintSlashMaxPoints: ; Prints "/X" where x is the maximum amount of points
++	ld hl, wDefaultText
++	ld a, TX_SYMBOL
++	ld [hli], a
++	ld a, SYM_SLASH ; print /
++	ld [hli], a
++	ld a, TX_SYMBOL
++	ld [hli], a
++	ld a, SYM_1 ; print 1
++	ld [hli], a
++	ld a, TX_SYMBOL
++	ld [hli], a
++	ld a, SYM_0 ; print 0
++	ld [hli], a
++	ld a, TX_SYMBOL
++	ld [hli], a
++	ld a, SYM_0 ; print 0
++	ld [hli], a
++	ld [hl], TX_END
++	call InitTextPrinting
++	ld hl, wDefaultText
++	call ProcessText
++	ret
 ```
 
-This is the easiest way to do it; by having the deck refuse to save until the point value is less than or equal to a defined number. Of course you'll have to define new code to handle this routine and create new graphics so that the player can know what the point limit is, but that will be covered in the New Game Mode tutorial example. 
+Do a similar check for hard mode in engine -> duel -> `core.asm` for the card page descriptions
+
+```diff
+DisplayEnergyOrTrainerCardPage:
+...
+...
+	call FillRectangle
+	; print the set 2 icon and rarity symbol of the card
+	call DrawCardPageSet2AndRarityIcons
+	pop hl
+	call PrintAttackOrNonPokemonCardDescription
+
++	farcall IsHardModeEnabled ; Hard mode mod
++	jr c, .No
++	call WritePoints ; print points above rarity symbol if trainer or energy.
++.No
+	ret
+
+DisplayCardPage_PokemonDescription:
+...
+...
+	jr nc, .print_description
+	inc e ; move a line down, as the description is short enough to fit in three lines
+.print_description
+	ld a, 19 ; line length
+	call InitTextPrintingInTextbox
+	ld hl, wLoadedCard1Description
+	call ProcessTextFromPointerToID
+	call SetOneLineSeparation
++	farcall IsHardModeEnabled ; hard mode mod
++	jr c, .No
++	call WritePoints
++.No
+	ret
+```
+
+So, what just happened? Well, assuming the codebase already has the points system in place, we've created a situation where in the deck building menu and in the card descriptions menu, the game checks if hard mode has been enabled and if so, it will display the number of points in the current card or deck and a /XX in the deck building menu where X is the number of maximum points you want the player to have (in this example, 100). 
+
+All of this only occurs if hard mode is enabled, since we defined normal mode to have no restrictions, so adding points in normal mode would just be confusing for the player. With that being said, currently the code only displays visual elements of hard mode, so the next task is to force the player into abiding by the point restrictions of hard mode. 
+
+Further down in `deck_configuration`, we find the `SaveDeckConfiguration:` function. Here is where we insert some new code.
+
+```diff
+SaveDeckConfiguration:
++	farcall IsHardModeEnabled               ; check if hard mode is enabled
++	jr c, .Checkif60Cards                   ; if not, go to the second check of if the deck has 60 cards
++	call GetTotalPointsInPlayersDeck        ; Get all the points in the players deck
++	cp 100					; Points needed, must be equal to or less to be valid.
++	jr c, .Checkif60Cards                   ; If < 100, go to the second check of if the deck has 60 cards
++	ldtx hl, ThisDeckHasTooManyPoints       ; if >100, tell the player that they have too many points in deck
++	call DrawWideTextBox_WaitForInput
++	jr .ReturntoConfigQuestion_Points       ; then go to a specific menu for points
+
++.Checkif60Cards
+; handle deck configuration size
+	ld a, [wTotalCardCount] 		
+	cp DECK_SIZE				
+	jr z, .ask_to_save_deck ; can be jr	
+	ldtx hl, ThisIsntA60CardDeckText	
+	call DrawWideTextBox_WaitForInput	
+	ldtx hl, ReturnToOriginalConfigurationText	
+	call YesOrNoMenuWithText
+	jr c, .print_deck_size_warning
+; return no carry
+	add sp, $2
+	or a
+	ret
+.print_deck_size_warning
+	ldtx hl, TheDeckMustInclude60CardsText
+	call DrawWideTextBox_WaitForInput
+	jr .go_back
+
+; basically the same as the "not 60 card" warning above, but with text specific to points. 
++.ReturntoConfigQuestion_Points				
++	ldtx hl, ReturnToOriginalConfigurationText
++	call YesOrNoMenuWithText        ; ask to return deck to its original configuration
++	jr c, .print_points_warning     ; if "no" is selected, print a second warning and do not save deck
++; return no carry
++	add sp, $2
++	or a
++	ret
++.print_points_warning
++	ldtx hl, ThisDeckNeedsXOrLessPoints
++	call DrawWideTextBox_WaitForInput
++	jr .go_back				
+
+
+.ask_to_save_deck
+	ldtx hl, SaveThisDeckText
+	call YesOrNoMenuWithText
+```
+
+And then in `text_offsets` and another text document, add the text for all of this.
+
+```
+	textpointer ThisDeckHasTooManyPoints
+	textpointer ThisDeckNeedsXOrLessPoints
+```
+```
+ThisDeckHasTooManyPoints:
+	text "This deck has over 100 points!"
+	done
+
+ThisDeckNeedsXOrLessPoints:
+	text "This deck needs 100 points or less!"
+	done
+```
+
+With this code, the game checks if hard mode is enabled; if no, go to the normal 60 card deck check from the base game. But if yes, check the player's total deck points against a number (100 in this case) and if the points value is greater, go through a series of options where the player either has to return their deck to the original configuration or the deck simply will not save. Either way, the player is now forced to abide by the point restrictions set by you, thus making it harder to build a good deck!
 
 
 ***
