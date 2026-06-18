@@ -16,7 +16,8 @@ Note that this tutorial uses base poketcg as its code source, if you are using a
 3. [Print Total Points in a Deck](#3-print-total-points-in-a-deck)
 4. [Use Case 1: Duelists](#4-use-case-1-duelists)
 5. [Use Case 2: Hard Mode](#5-use-case-2-hard-mode)
-6. [Use Case 3: Card Trading](use-case-3-card-trading)
+6. [Use Case 3: Card Trading](#6-use-case-3-card-trading)
+7. [Use Case 4: Pocket TCG Style Points](#7-use-case-4-pocket-tcg-style-points)
 
 ***
 
@@ -593,4 +594,12 @@ With this code, the game checks if hard mode is enabled; if no, go to the normal
 
 The points system can also be used as a type of in game currency. For example, it is possible for an NPC to remove cards from the player's collection and store the total point value of those cards. Then, if the player has enough points, they can purchase a booster pack, or perhaps a rare card. 
 
-[This section of the tutorial is incomplete]
+[This section of the tutorial is not made]
+
+***
+
+## 7. Use Case 4: Pocket TCG Style Points
+
+Pokemon TCG Pocket, the popular mobile app made in 2024, uses a unique system compared to the official trading card game in that players do not take prizes when KOing a pokemon, but instead take a certain number of points. When enough points are accumulated, that player wins the duel. The points system described here can be used to replicate that effect by setting all pokemon to give some points on KO and altering the win condition to being victorious after a certain number of points have been gotten.
+
+[This section of the tutorial is not made]
