@@ -167,7 +167,7 @@ ApplyDamageModifiers_DamageToTarget::
 +	call GetTurnDuelistVariable ; Gets the opponent's card info
 +	call LoadCardDataToBuffer2_FromDeckIndex 
 +       ld a, [wLoadedCard2WeaknessMod] ; loads the new weakness modifier we just put in
- +      ld l, a
++       ld l, a
 +	ld a, [wLoadedCard2WeaknessMod + 1] 
 +	ld h, a
 +	call SwapTurn
@@ -268,11 +268,14 @@ CalculateDamage_VersusDefendingPokemon:
 -       sla e
 -	rl d
 
-+	call SwapTurn 
++	call SwapTurn
 +	ld a,  DUELVARS_ARENA_CARD
 +	call GetTurnDuelistVariable
 +	call LoadCardDataToBuffer2_FromDeckIndex
-+        ld a, [wLoadedCard2WeaknessMod]
++       ld a, [wLoadedCard2WeaknessMod]
++	ld l, a
++	ld a, [wLoadedCard2WeaknessMod + 1]
++	ld h, a
 +	call SwapTurn
 +	ld l, a
 +	ld h, 0
