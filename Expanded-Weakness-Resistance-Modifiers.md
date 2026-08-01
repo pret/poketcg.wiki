@@ -167,9 +167,10 @@ ApplyDamageModifiers_DamageToTarget::
 +	call GetTurnDuelistVariable ; Gets the opponent's card info
 +	call LoadCardDataToBuffer2_FromDeckIndex 
 +       ld a, [wLoadedCard2WeaknessMod] ; loads the new weakness modifier we just put in
+ +      ld l, a
++	ld a, [wLoadedCard2WeaknessMod + 1] 
++	ld h, a
 +	call SwapTurn
-+	ld l, a
-+	ld h, 0
 +	add hl, de ; loads the extra damage to de for weakness
 
 	ld hl, wDamageEffectiveness
@@ -192,7 +193,6 @@ ApplyDamageModifiers_DamageToTarget::
 +	ld h, a
 +	call SwapTurn
 	add hl, de ; adds the negative value to de
-
 	ld e, l
 ...
 
@@ -207,9 +207,10 @@ ApplyDamageModifiers_DamageToSelf::
 +	call GetTurnDuelistVariable
 +	call LoadCardDataToBuffer2_FromDeckIndex
 +       ld a, [wLoadedCard2WeaknessMod]
-+	call SwapTurn
 +	ld l, a
-+	ld h, 0
++	ld a, [wLoadedCard2WeaknessMod + 1]
++	ld h, a
++       call SwapTurn
 +	add hl, de
 
 
